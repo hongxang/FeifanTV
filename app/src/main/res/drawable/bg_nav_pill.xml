@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    v2.1.111 四态重做（老洪定案：对齐设计稿「白底黑字」高亮）：
+      焦点 = 白底（黑字由 nav_text_color 同步）> 当前项 = 白底 > 常态 = 半透明深底。
+    v2.1.119：焦点态叠暖橙描边+外发光圈（新版设计稿 fx-on 橙圈），轻微放大由监听做。
+-->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_focused="true" android:state_selected="true">
+        <layer-list>
+            <item android:drawable="@drawable/shape_pill_focus" />
+        </layer-list>
+    </item>
+    <item android:state_focused="true">
+        <layer-list>
+            <item android:drawable="@drawable/shape_pill_focus" />
+        </layer-list>
+    </item>
+    <item android:state_selected="true">
+        <layer-list>
+            <item android:drawable="@drawable/shape_pill_white" />
+        </layer-list>
+    </item>
+    <item android:drawable="@drawable/shape_pill_default" />
+</selector>

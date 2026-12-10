@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 云月TV风：深海军蓝径向渐变背景（原型 radial-gradient 130% 90% at 50% 14%） -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <gradient
+        android:type="radial"
+        android:gradientRadius="660dp"
+        android:centerX="0.5"
+        android:centerY="0.12"
+        android:startColor="#16203a"
+        android:centerColor="#0d1220"
+        android:endColor="#0a0e18" />
+</shape>

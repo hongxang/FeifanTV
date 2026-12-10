@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- halo v2.1.120：底部应用 Dock 玻璃胶囊（深色半透 + 1dp 白描边 + 22dp 圆角） -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="#66131624" />
+    <stroke android:width="1dp" android:color="#1FFFFFFF" />
+    <corners android:radius="22dp" />
+</shape>

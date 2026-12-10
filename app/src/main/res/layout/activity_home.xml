@@ -1,0 +1,704 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ═══════════════════════════════════════════════════════════════════
+     非凡TV 首页布局 · v2.1.119 新版设计稿对齐（对照老洪 2026-10-24
+     「电视首页桌面 (1).html」：1920x1080 设计稿 /2 换算）
+
+     v2.1.119 改版（功能接线与 id 全部保持不变，纯视觉层）：
+     ① 顶栏：品牌居左（非凡TV·FANFAN TV+设置），日期时间挪右上（设计稿 .stat-time）
+     ② 新增 hero 大号细字时钟区（设计稿 .hero：日期小字+132px 细字大钟 → 12sp/60sp-thin）
+     ③ 胶囊导航 30dp 贴设计稿 58px；焦点态白底+暖橙描边发光（shape_pill_focus）
+     ④ 焦点体系全面换暖橙（设计稿 fx-on 橙圈 rgba(255,198,128)）：
+        播放窗 focus_border_live / 宫格·海报 shape_focus_warm / 频道行代码态暖橙
+     ⑤ 应用宫格改 Apple TV 风：56dp 方形圆角 tile、图标铺满、底部名字（去底板容器）
+     ⑥ 直播窗圆角 16dp→13dp（设计稿 26px/2），保留大圆角（以新版设计稿为准）
+     ⑦ 推荐海报改设计稿方版 84x78dp 圆角 10dp
+     ⑧ 修 bug：添加应用弹窗第一项点击被吞（SelectDialogAdapter select 归一）
+
+     v2.1.120 halo 移植（github.com/Null9797/halo-tv，上游 aerial-tv MIT）：
+     ① hero 改横向：左列问候语/大钟/日期+农历/天气行 ｜ 右上 4 玻璃钮（信号源/网络/壁纸/电视设置）
+     ② 底部应用宫格包玻璃胶囊 Dock，第 1 位磁贴=设置（HomeActivity 代码插入）
+     ③ 壁纸 5 张循环（bg_wallpaper + bg_wallpaper_2~5，壁纸玻璃钮切换，Hawk 持久化）
+     ④ 天气=IP 定位+Open-Meteo 免 key；农历 LunarUtil 本地推算
+
+     v2.1.121 排版修复（老洪真机验收反馈：电视上频道列表被挤没了，手机正常）：
+     ① hero 问候语行（“下午好”）移除，hero 高度 100dp→wrap 自适应，天气挪进日期小列 → 整体上移
+     ② 顶栏日期时间 tvDate 删除（与 hero 大钟+日期完全重复；日期设置入口由玻璃钮“电视设置”承担）
+     ③ 影视推荐卡 176dp 固定高→wrap（内容约 130dp，多余 41dp 是频道卡被挤没的元凶）
+     ④ 推荐海报行 0dp/weight→wrap 跟随卡片；首页纵向间距微收
+     ⑤ Dock 列数随磁贴数扩（HomeAppsAdapter ≥9 恒单行，防折两行再挤主区）
+
+       结构（设计稿映射）：
+      顶状态行 topLayout（品牌+副标+设置 ｜ wifi+绿点+搜索+源站）
+       ├─ heroClockLayout（v2.1.120 横向：大钟/日期农历/天气 ｜ 右上玻璃钮组）
+     ├─ 胶囊导航 homeTabBar
+     ├─ 主区：左64.5% 播放窗(央视频 WebView / 自定义直播 VideoView 互斥)
+     │         ｜ 右35.5% 频道卡 + 影视推荐卡
+     ├─ 底部通栏：常用应用宫格（单行横排，无底板）
+     └─ 提示条 homeFooterHint
+
+      保留 id（HomeActivity 引用，全部未改名）：
+      topLayout/tvName/tvMenu/tvFind/tvSourceSwitch/yspHomeLayout/homeTabBar/
+      yspPlayBox/ysp_webview/yspLiveView/yspProgress/yspError/yspMask(+Title/Sub/Stage)/
+      yspChannelAll/yspChannelList/homeRecMore/homeRecommendRow/yspManageApps/
+      mGridViewApps/homeFooterHint/contentLayout/btnBackHome/mGridViewCategory/mViewPager
+      新增 id：heroClockLayout/tvHeroDate/tvHeroClock
+      v2.1.120 新增 id：homeRoot/tvHeroLunar/ivWeatherIcon/tvWeatherText/weatherRow/
+                   btnGlassSource/btnGlassNetwork/btnGlassWall/btnGlassTvSet
+      v2.1.121 移除 id：tvDate（顶栏日期，与 hero 重复）/ tvGreeting（问候语行）
+
+      v2.1.122 真机二轮排版修复（老洪反馈：顶行去掉、底行缩小、中间还是太小）：
+      ① 顶状态行 topLayout 整条删除（-48dp）：品牌/副标/wifi/绿点纯装饰删；
+         tvMenu 设置钮删（Dock 首位“设置”磁贴+玻璃钮双入口冗余）；
+         tvName 点击切源删（与 tvSourceSwitch 重复）；
+         tvFind 搜索钮、tvSourceSwitch 源站徽章迁入 hero 玻璃钮组左侧——功能零丢失
+      ② 磁贴行 86→68dp、tile 56→44dp（HomeActivity 代码）；名字上边距 4→2dp
+      ③ 提示条上下 margin 2/2→0/0；回收合计 ~68dp 全部让给中间主区
+      v2.1.122 移除 id：topLayout / tvName / tvMenu（Java 同步清引用，changeTop 置空防 NPE）
+     ═══════════════════════════════════════════════════════════════════ -->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/homeRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_wallpaper">
+
+    <!-- v2.1.122：顶状态行已整条删除（老洪真机反馈“把最顶一行去掉”——48dp 全部让给中间主区）；
+         hero 玻璃钮组左端迁入 tvSourceSwitch 源站徽章 + tvFind 搜索钮，功能零丢失 -->
+
+    <!-- ═══════════ 首页主体 ═══════════ -->
+
+    <!-- ═══════════ 首页主体 ═══════════ -->
+    <LinearLayout
+        android:id="@+id/yspHomeLayout"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:orientation="vertical"
+        android:paddingLeft="32dp"
+        android:paddingTop="8dp"
+        android:paddingRight="32dp"
+        android:paddingBottom="4dp"
+        android:visibility="visible"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <!-- ─── v2.1.120 halo 风 hero（横向：左列大钟+日期农历天气 ｜ 右上玻璃钮组）
+              v2.1.121：问候语行移除、高度 wrap 自适应（真机反馈：占行+频道被挤）─── -->
+        <LinearLayout
+            android:id="@+id/heroClockLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <!-- 左列：大钟+分隔线+日期/农历/天气（v2.1.121 问候语行已移除，高度随大钟自适应） -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center_vertical"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/tvHeroClock"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-thin"
+                        android:includeFontPadding="false"
+                        android:textColor="@color/hero_clock_text"
+                        android:textSize="@dimen/hero_clock_text"
+                        tools:text="14:06" />
+
+                    <View
+                        android:layout_width="1dp"
+                        android:layout_height="34dp"
+                        android:layout_marginLeft="14dp"
+                        android:layout_marginRight="14dp"
+                        android:background="#26FFFFFF" />
+
+                    <!-- v2.1.121：日期小列改三行（日期/农历/天气），天气行从大钟下方挪入；
+                         无天气数据整行隐藏，列高始终小于大钟行，hero 高度稳定不跳 -->
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tvHeroDate"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/hero_date_text"
+                            android:textSize="@dimen/hero_date_text"
+                            tools:text="10月24日 星期六" />
+
+                        <TextView
+                            android:id="@+id/tvHeroLunar"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="3dp"
+                            android:textColor="#99FFFFFF"
+                            android:textSize="@dimen/hero_lunar_text"
+                            tools:text="九月初五" />
+
+                        <LinearLayout
+                            android:id="@+id/weatherRow"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="3dp"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:visibility="gone"
+                            tools:visibility="visible">
+
+                            <ImageView
+                                android:id="@+id/ivWeatherIcon"
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/ic_w_cloud" />
+
+                            <TextView
+                                android:id="@+id/tvWeatherText"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginLeft="6dp"
+                                android:textColor="#CCFFFFFF"
+                                android:textSize="@dimen/hero_weather_text"
+                                tools:text="26°  商丘 · 多云 · 高21° 低12°" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- 右上玻璃钮组：信号源 / 网络 / 壁纸 / 电视设置（46dp 圆钮，焦点亮白+图标反色） -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <!-- v2.1.122：源站徽章+搜索钮从已删的顶栏迁入（功能零丢失）：
+                     切源入口 tvSourceSwitch（与原 tvName 点击同功能，showSiteSwitch）；
+                     v2.1.125：徽章文字"优质资源"改品牌名"非凡TV"（老洪需求） -->
+                <!-- v2.1.126：徽章升级 logo 图标+品牌名组合（老洪反馈：字太小看不清），
+                     高度对齐玻璃钮 glass_btn_size，文字 16sp 加粗 -->
+                <LinearLayout
+                    android:id="@+id/tvSourceSwitch"
+                    android:layout_width="wrap_content"
+                    android:layout_height="@dimen/glass_btn_size"
+                    android:background="@drawable/button_dialog_vod"
+                    android:clickable="false"
+                    android:focusable="false"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingLeft="10dp"
+                    android:paddingRight="14dp">
+
+                    <ImageView
+                        android:layout_width="30dp"
+                        android:layout_height="30dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_fftv_logo" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="8dp"
+                        android:text="非凡TV"
+                        android:textColor="#2EE6A8"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <!-- v2.1.122：搜索钮迁入，并入玻璃钮组风格（id=tvFind 保持 Java 接线不变） -->
+                <ImageButton
+                    android:id="@+id/tvFind"
+                    android:layout_width="@dimen/glass_btn_size"
+                    android:layout_height="@dimen/glass_btn_size"
+                    android:layout_marginLeft="10dp"
+                    android:background="@drawable/bg_glass_btn"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:importantForAccessibility="no"
+                    android:padding="11dp"
+                    android:src="@drawable/hm_search" />
+
+                <ImageButton
+                    android:id="@+id/btnGlassSource"
+                    android:layout_width="@dimen/glass_btn_size"
+                    android:layout_height="@dimen/glass_btn_size"
+                    android:layout_marginLeft="12dp"
+                    android:background="@drawable/bg_glass_btn"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:importantForAccessibility="no"
+                    android:padding="11dp"
+                    android:src="@drawable/ic_glass_input" />
+
+                <ImageButton
+                    android:id="@+id/btnGlassNetwork"
+                    android:layout_width="@dimen/glass_btn_size"
+                    android:layout_height="@dimen/glass_btn_size"
+                    android:layout_marginLeft="12dp"
+                    android:background="@drawable/bg_glass_btn"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:importantForAccessibility="no"
+                    android:padding="11dp"
+                    android:src="@drawable/ic_glass_wifi" />
+
+                <ImageButton
+                    android:id="@+id/btnGlassWall"
+                    android:layout_width="@dimen/glass_btn_size"
+                    android:layout_height="@dimen/glass_btn_size"
+                    android:layout_marginLeft="12dp"
+                    android:background="@drawable/bg_glass_btn"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:importantForAccessibility="no"
+                    android:padding="11dp"
+                    android:src="@drawable/ic_glass_wall" />
+
+                <ImageButton
+                    android:id="@+id/btnGlassTvSet"
+                    android:layout_width="@dimen/glass_btn_size"
+                    android:layout_height="@dimen/glass_btn_size"
+                    android:layout_marginLeft="12dp"
+                    android:background="@drawable/bg_glass_btn"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:importantForAccessibility="no"
+                    android:padding="11dp"
+                    android:src="@drawable/ic_glass_gear" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- ─── 胶囊导航（v2.1.119：30dp 高贴设计稿 58px；item 由 buildHomeTabs 构建）─── -->
+        <LinearLayout
+            android:id="@+id/homeTabBar"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/pill_height"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="6dp"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:gravity="center_vertical"
+            android:orientation="horizontal" />
+
+        <!-- ─── 主区：左64.5% 播放窗 ｜ 右35.5% 双卡（设计稿比例）─── -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:orientation="horizontal">
+
+            <!-- 左：播放窗容器（64.5%；圆角 16dp 由 HomeActivity ViewOutlineProvider 裁切）。
+                 v2.1.113：可聚焦可点击——遥控焦点能落上来（白描边提示），
+                 按 OK 进全屏（自定义直播模式→直播页 / 央视频模式→央视频页）；
+                 焦点链：↑胶囊导航 ↓底部应用栏；→频道行由 v2.1.126 大窗 onKey 钉焦。
+                 v2.1.151：focusableInTouchMode 改 true——TCL 5.1 真机实案：ROM 常驻
+                 触屏态时 false 的大窗永远拿不到焦点（老洪“选不到大屏”根因），
+                 而胶囊/频道行都是 FInTM=true，唯独大窗 false 导致焦点链断在主区。 -->
+            <FrameLayout
+                android:id="@+id/yspPlayBox"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="6.45"
+                android:background="@android:color/black"
+                android:clickable="true"
+                android:focusable="true"
+                android:focusableInTouchMode="true"
+                android:nextFocusDown="@+id/mGridViewApps"
+                android:nextFocusUp="@+id/homeTabBar">
+
+                <WebView
+                    android:id="@+id/ysp_webview"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent" />
+
+                <!-- v2.1.104：自定义直播模式播放窗（与央视频 WebView 同容器互斥切换） -->
+                <xyz.doikki.videoplayer.player.VideoView
+                    android:id="@+id/yspLiveView"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:visibility="gone" />
+
+                <ProgressBar
+                    android:id="@+id/yspProgress"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:indeterminate="true"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/yspError"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:gravity="center"
+                    android:padding="20dp"
+                    android:text="页面加载失败，请检查网络"
+                    android:textColor="#FF6666"
+                    android:textSize="16sp"
+                    android:visibility="gone" />
+
+                <!-- LIVE 红角标（设计稿直播面板左上；纯静态展示） -->
+                <TextView
+                    android:id="@+id/yspLiveBadge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/live_inner_pad"
+                    android:background="@drawable/bg_live_badge"
+                    android:paddingLeft="@dimen/live_badge_pad_h"
+                    android:paddingTop="@dimen/live_badge_pad_v"
+                    android:paddingRight="@dimen/live_badge_pad_h"
+                    android:paddingBottom="@dimen/live_badge_pad_v"
+                    android:text="LIVE"
+                    android:textColor="@android:color/white"
+                    android:textSize="@dimen/live_badge_text"
+                    android:textStyle="bold" />
+
+                <!-- v2.1.28：加载遮罩——网页加载期间先拦着，探测到视频真在播才撤 -->
+                <FrameLayout
+                    android:id="@+id/yspMask"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="#FF08090F"
+                    android:visibility="visible">
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:gravity="center"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/yspMaskTitle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="菲凡TV Live"
+                            android:textColor="#17E0B4"
+                            android:textSize="28sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/yspMaskSub"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            android:text="正在加载频道…"
+                            android:textColor="#B0FFFFFF"
+                            android:textSize="14sp" />
+
+                        <TextView
+                            android:id="@+id/yspMaskStage"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:textColor="#7FB6D9"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+                </FrameLayout>
+                <!-- v2.1.152：焦点描边叠加层——v2.1.113 用 setForeground 在 5.x FrameLayout
+                     里画在 onDraw 阶段（子 View 之下），被视频画面整个盖住等于白画
+                     （老洪 TCL 实案：焦点落大窗但视觉零反差）；改普通子 View 放最顶层
+                     绘制（VideoView/WebView 之上），HomeActivity 焦点回调切 visibility。 -->
+                <ImageView
+                    android:id="@+id/yspFocusOverlay"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:clickable="false"
+                    android:focusable="false"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/focus_border_live"
+                    android:visibility="gone" />
+            </FrameLayout>
+
+            <!-- 右：35.5% 竖排两卡（v2.1.109 卡片化：shape_card 圆角 14dp 蒙版 + 12dp 内边距） -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginLeft="14dp"
+                android:layout_weight="3.55"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:orientation="vertical">
+
+                <!-- ─── 上卡：频道列表（原生48台） ─── -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/shape_card"
+                    android:orientation="vertical"
+                    android:padding="@dimen/space_card_pad">
+
+                    <!-- 标题行：频道 ＋ 全部（跳宫格"央视频"全屏48台） -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="频道"
+                            android:textColor="#FFFFFF"
+                            android:textSize="@dimen/card_header_text"
+                            android:textStyle="bold" />
+
+                        <View
+                            android:layout_width="0dp"
+                            android:layout_height="0dp"
+                            android:layout_weight="1" />
+
+                        <TextView
+                            android:id="@+id/yspChannelAll"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:nextFocusUp="@+id/yspPlayBox"
+                            android:paddingLeft="6dp"
+                            android:paddingRight="6dp"
+                            android:text="全部 ›"
+                            android:textColor="#17E0B4"
+                            android:textSize="@dimen/card_more_text"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <!-- 原生频道列表（HomeYspPatch.buildChannelList 构建内容） -->
+                    <ListView
+                        android:id="@+id/yspChannelList"
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_marginTop="@dimen/space_card_header_gap"
+                        android:layout_weight="1"
+                        android:divider="#1AFFFFFF"
+                        android:dividerHeight="1px"
+                        android:scrollbars="none" />
+                </LinearLayout>
+
+                <!-- ─── 下卡：影视推荐（3 张竖版海报横排；加载豆瓣当日热播）
+                     v2.1.121：176dp 固定高→wrap（内容约 130dp，多余 41dp 曾把
+                     频道卡挤到只剩标题行——老洪真机反馈“频道列表被挤没了”） ─── -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/shape_card"
+                    android:orientation="vertical"
+                    android:padding="@dimen/space_card_pad">
+
+                    <!-- 标题行：影视推荐 ＋ 更多（跳影视浏览模式） -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="影视推荐 · 豆瓣热播"
+                            android:textColor="#FFFFFF"
+                            android:textSize="@dimen/card_header_text"
+                            android:textStyle="bold" />
+
+                        <View
+                            android:layout_width="0dp"
+                            android:layout_height="0dp"
+                            android:layout_weight="1" />
+
+                        <TextView
+                            android:id="@+id/homeRecMore"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:paddingLeft="6dp"
+                            android:paddingRight="6dp"
+                            android:text="更多 ›"
+                            android:textColor="#17E0B4"
+                            android:textSize="@dimen/card_more_text"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <!-- 海报横排（代码构建 3 张竖版卡；v2.1.121 0dp/weight→wrap 跟随卡片） -->
+                    <LinearLayout
+                        android:id="@+id/homeRecommendRow"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_card_header_gap"
+                        android:clipChildren="false"
+                        android:clipToPadding="false"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- ─── 底部通栏（v2.1.119 无底板直排；v2.1.120 宫格包玻璃胶囊 Dock）─── -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:orientation="vertical"
+            android:paddingLeft="2dp"
+            android:paddingTop="2dp"
+            android:paddingRight="2dp"
+            android:paddingBottom="0dp">
+
+            <!-- 标题行：常用应用 ＋ 管理 -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="常用应用"
+                    android:textColor="#FFFFFF"
+                    android:textSize="@dimen/card_header_text"
+                    android:textStyle="bold" />
+
+                <View
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:layout_weight="1" />
+
+                <TextView
+                    android:id="@+id/yspManageApps"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:paddingLeft="6dp"
+                    android:paddingRight="6dp"
+                    android:text="＋ 添加应用"
+                    android:textColor="#17E0B4"
+                    android:textSize="@dimen/card_more_text"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- 应用宫格：v2.1.166（老洪：布局恢复原样玻璃 Dock，图标铺满，名称
+                 焦点停留时显示）——玻璃胶囊 Dock 底板 + 格子均分整行（列数=应用数） -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/bg_dock_glass"
+                android:orientation="vertical"
+                android:padding="8dp">
+
+                <com.owen.tvrecyclerview.widget.TvRecyclerView
+                    android:id="@+id/mGridViewApps"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:clipChildren="false"
+                    android:clipToPadding="false" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- ─── 底部提示条（设计稿 13sp）v2.1.122：margin 上下收紧贴边，让位中间主区 ─── -->
+        <TextView
+            android:id="@+id/homeFooterHint"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="1dp"
+            android:layout_marginBottom="0dp"
+            android:gravity="center"
+            android:text="← → ↑ ↓ 选择　｜　OK 确认　｜　返回 回首页　｜　更多功能见常用应用"
+            android:textColor="#80FFFFFF"
+            android:textSize="@dimen/hint_text" />
+    </LinearLayout>
+
+    <!-- ═══════════ 影视浏览模式（保持原样） ═══════════ -->
+    <LinearLayout
+        android:id="@+id/contentLayout"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:orientation="vertical"
+        android:paddingLeft="24dp"
+        android:paddingRight="24dp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:layout_marginBottom="4dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/btnBackHome"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:background="@drawable/button_dialog_vod"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:paddingLeft="16dp"
+                android:paddingRight="16dp"
+                android:text="‹ 返回首页"
+                android:textColor="#2EE6A8"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <!-- v2.1.129：影视页换源按钮（源入口从首页徽章迁此；showSiteSwitch 内含 v2.1.128 锁过滤） -->
+            <TextView
+                android:id="@+id/btnPickSource"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:layout_marginLeft="10dp"
+                android:background="@drawable/button_dialog_vod"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:paddingLeft="16dp"
+                android:paddingRight="16dp"
+                android:text="换源"
+                android:textColor="#2EE6A8"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+
+        <com.owen.tvrecyclerview.widget.TvRecyclerView
+            android:id="@+id/mGridViewCategory"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="8dp"
+            app:tv_selectedItemIsCentered="true" />
+
+        <com.github.tvbox.osc.ui.tv.widget.NoScrollViewPager
+            android:id="@+id/mViewPager"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+    </LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

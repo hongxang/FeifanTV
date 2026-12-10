@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v2.1.111：焦点/选中/按压 = 黑字（白底上），常态 = 浅灰白 -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_focused="true" android:color="@color/pill_focus_text" />
+    <item android:state_selected="true" android:color="@color/pill_focus_text" />
+    <item android:state_pressed="true" android:color="@color/pill_focus_text" />
+    <item android:color="@color/text_secondary" />
+</selector>

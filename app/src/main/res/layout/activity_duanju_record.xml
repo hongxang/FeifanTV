@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v2.1.187：短剧历史/收藏共用列表页（老洪：红果短剧要有历史和收藏）。
+     顶栏标题/清空按钮由 Activity 按模式设置；列表复用 item_hongguo_drama
+     （封面180+文字条50+顶层焦点描边 overlay）。 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#14122B"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:background="#1D1A3E"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingLeft="24dp"
+        android:paddingRight="24dp">
+
+        <Button
+            android:id="@+id/rec_back"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:layout_marginRight="12dp"
+            android:background="@drawable/bg_duanju_topbtn"
+            android:focusable="true"
+            android:paddingLeft="18dp"
+            android:paddingRight="18dp"
+            android:text="‹ 返回"
+            android:textColor="@color/duanju_topbtn_text"
+            android:textSize="15sp" />
+
+        <TextView
+            android:id="@+id/rec_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingLeft="8dp"
+            android:text="观看历史"
+            android:textColor="#7CFFB2"
+            android:textSize="26sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1" />
+
+        <Button
+            android:id="@+id/rec_clear"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:background="@drawable/bg_duanju_topbtn"
+            android:focusable="true"
+            android:paddingLeft="18dp"
+            android:paddingRight="18dp"
+            android:text="🗑 清空"
+            android:textColor="@color/duanju_topbtn_text"
+            android:textSize="15sp" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/rec_empty"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:padding="40dp"
+        android:text="暂无记录"
+        android:textColor="#80FFFFFF"
+        android:textSize="16sp"
+        android:visibility="gone" />
+
+    <com.owen.tvrecyclerview.widget.TvRecyclerView
+        android:id="@+id/rec_grid"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:padding="8dp" />
+</LinearLayout>

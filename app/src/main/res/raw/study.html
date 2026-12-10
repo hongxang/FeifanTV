@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>非凡TV · 家长后台</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#0e1a2b;color:#e6eef5;padding:16px;max-width:640px;margin:0 auto}
+h1{font-size:20px;margin:8px 0 16px;color:#7fd8c8}
+.card{background:#16263c;border:1px solid #22384f;border-radius:10px;padding:16px;margin-bottom:14px}
+.card h2{font-size:16px;margin-bottom:10px;color:#9fd8ff}
+label{display:block;font-size:13px;color:#9fb4c8;margin:8px 0 4px}
+input[type=text],input[type=password],input[type=file],select{width:100%;padding:9px;border-radius:6px;border:1px solid #2c4a66;background:#0d1a2b;color:#e6eef5;font-size:15px}
+input[type=file]{padding:7px}
+.btn{display:inline-block;background:#1f8fde;color:#fff;border:none;border-radius:6px;padding:10px 16px;font-size:15px;margin-top:10px;cursor:pointer}
+.btn.gray{background:#44576d}
+.row{display:flex;align-items:center;justify-content:space-between;padding:9px 4px;border-bottom:1px solid #22384f}
+.row:last-child{border-bottom:none}
+.row .name{flex:1;font-size:14px}
+.row .sub{font-size:12px;color:#7f95a8;margin-top:2px}
+.row .del{color:#ff7b72;background:none;border:none;font-size:13px;cursor:pointer;padding:4px 8px}
+.switch{position:relative;width:46px;height:26px}
+.switch input{opacity:0;width:0;height:0}
+.slider{position:absolute;cursor:pointer;inset:0;background:#3a4d63;border-radius:26px;transition:.2s}
+.slider:before{content:"";position:absolute;width:20px;height:20px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}
+input:checked + .slider{background:#1f8fde}
+input:checked + .slider:before{transform:translateX(20px)}
+.msg{font-size:13px;margin-top:8px;min-height:18px}
+.ok{color:#7ee2a1}.err{color:#ff8a80}
+.hidden{display:none}
+.guide{font-size:12px;color:#7f96ab;line-height:1.7;margin-top:6px}
+</style>
+</head>
+<body>
+<h1>非凡TV · 家长后台</h1>
+
+<!-- 首次设置密码 -->
+<div id="setupCard" class="card hidden">
+  <h2>首次使用：设置管理密码</h2>
+  <label>管理密码（记住它，手机 / 电脑用同一个 WiFi 访问本页管理）</label>
+  <input type="password" id="setupPass" placeholder="请输入管理密码">
+  <button class="btn" onclick="doSetup()">设置并进入</button>
+  <div id="setupMsg" class="msg"></div>
+</div>
+
+<!-- 登录 -->
+<div id="loginCard" class="card hidden">
+  <h2>家长登录</h2>
+  <label>管理密码</label>
+  <input type="password" id="loginPass" placeholder="请输入管理密码">
+  <button class="btn" onclick="doLogin()">登录</button>
+  <div id="loginMsg" class="msg"></div>
+</div>
+
+<!-- 主面板 -->
+<div id="mainCard" class="card hidden">
+  <h2>作业推送</h2>
+  <label>作业素材（图片 / MP3 / 视频——学琴歌曲传这里）</label>
+  <input type="file" id="hwFile" accept="image/*,audio/*,video/*,.mp3,.wav,.m4a,.mp4,.mkv,.avi,.mov">
+  <label>标题（可选，如：7月14日 拼音练习）</label>
+  <input type="text" id="hwTitle" placeholder="不填则只显示日期">
+  <button class="btn" onclick="pushHomework()">推送作业</button>
+  <div id="hwMsg" class="msg"></div>
+  <div id="hwList"></div>
+</div>
+
+<div id="transferCard" class="card hidden">
+  <h2>文件 / 安装包推送</h2>
+  <label>推送 APK 或文件到电视（孩子在「传输」频道查看，APK 可直接安装）</label>
+  <input type="file" id="tfFile">
+  <button class="btn" onclick="pushTransfer()">推送文件</button>
+  <div id="tfMsg" class="msg"></div>
+  <div id="tfList"></div>
+</div>
+
+<div id="settingCard" class="card hidden">
+  <h2>频道开关</h2>
+  <div class="row"><span class="name">学习频道（作业）</span>
+    <label class="switch"><input type="checkbox" id="swStudy" onchange="saveSettings()"><span class="slider"></span></label>
+  </div>
+  <div class="row"><span class="name">传输频道（装文件）</span>
+    <label class="switch"><input type="checkbox" id="swTransfer" onchange="saveSettings()"><span class="slider"></span></label>
+  </div>
+  <div class="row"><span class="name">短剧频道</span>
+    <label class="switch"><input type="checkbox" id="swDuanju" onchange="saveSettings()"><span class="slider"></span></label>
+  </div>
+  <div class="row"><span class="name">红果短剧频道</span>
+    <label class="switch"><input type="checkbox" id="swHongguo" onchange="saveSettings()"><span class="slider"></span></label>
+  </div>
+  <div id="setMsg" class="msg"></div>
+  <label>直播入口</label>
+  <select id="liveEntry" onchange="saveSettings()">
+    <option value="0">央视频</option>
+    <option value="1">电视直播</option>
+    <option value="2">IPTV（默认）</option>
+  </select>
+  <div class="guide">频道关闭后电视首页不显示；直播入口即时生效，回首页即按新入口走。改动后回电视首页生效。</div>
+</div>
+
+<div id="timeCard" class="card hidden">
+  <h2>时间管控</h2>
+  <div class="row"><span class="name">启用限时</span>
+    <label class="switch"><input type="checkbox" id="swTime" onchange="doEnable()"><span class="slider"></span></label>
+  </div>
+  <div class="row"><span class="name">抄作业不计时（学习频道）</span>
+    <label class="switch"><input type="checkbox" id="swHwExempt" onchange="doHwExempt()"><span class="slider"></span></label>
+  </div>
+  <div class="guide" style="margin-top:6px">开启后孩子在学习频道/看图页抄作业不扣观看时间；已锁定时不豁免（仍需家长解锁）</div>
+  <div id="timeInfo" class="guide" style="margin-top:8px"></div>
+  <label>每日上限（分钟）</label>
+  <input type="number" id="timeLimit" min="10" max="480">
+  <button class="btn gray" onclick="doSetDaily()">保存上限</button>
+  <label>赠送 / 解锁（分钟，0 仅解锁）</label>
+  <input type="number" id="unlockMin" min="0" max="480" value="10">
+  <button class="btn" onclick="doUnlock()">解锁 / 赠时</button>
+  <button class="btn gray" onclick="doLockNow()">立即锁定</button>
+  <div id="timeMsg" class="msg"></div>
+</div>
+
+<div id="deviceCard" class="card hidden">
+  <h2>整机管控（其它 App 也计时）</h2>
+  <div class="row"><span class="name">启用整机限时</span>
+    <label class="switch"><input type="checkbox" id="swWatch" onchange="doWatch()"><span class="slider"></span></label>
+  </div>
+  <div class="row"><span class="name">开机自动打开非凡TV</span>
+    <label class="switch"><input type="checkbox" id="swBootLaunch" onchange="doBootLaunch()"><span class="slider"></span></label>
+  </div>
+  <div class="row"><span class="name">后台清理（抑制其它App自启）</span>
+    <label class="switch"><input type="checkbox" id="swBgClean" onchange="doBgClean()"><span class="slider"></span></label>
+  </div>
+  <div id="watchMsg" class="msg"></div>
+  <div id="watchInfo" class="guide" style="margin-top:6px"></div>
+  <div class="guide">识别能力（电视上操作一次）：系统设置→无障碍→开启「非凡TV」；或 系统设置→安全→使用情况访问→允许。两者都没有时按"亮屏即计时"盲管。</div>
+</div>
+
+<div id="quizCard" class="card hidden">
+  <h2>题库 · 答题解锁</h2>
+  <div class="guide">孩子在学习频道或锁页「答题解锁」，做完一组题且答对比例达标即解锁观看时间。数学题自动按范围出，语文字词/古诗来自内置一年级字表（上册296字+下册397字），自定义题优先出。</div>
+  <label>每组题量（3-30 题）</label>
+  <input type="number" id="qzGroup" min="3" max="30" value="10">
+  <label>过关答对比例（30-100%）</label>
+  <input type="number" id="qzRate" min="30" max="100" value="70">
+  <label>过关解锁时长（分钟）</label>
+  <input type="number" id="qzUnlock" min="3" max="120" value="15">
+  <label>数学口算范围</label>
+  <select id="qzMath">
+    <option value="10">10 以内</option>
+    <option value="20" selected>20 以内（一年级默认）</option>
+    <option value="100">100 以内</option>
+  </select>
+  <button class="btn" onclick="saveQuiz()">保存答题设置</button>
+  <div id="qzSetMsg" class="msg"></div>
+
+  <hr style="border:none;border-top:1px solid #22384f;margin:16px 0">
+  <h2 style="font-size:14px;color:#C8D6E5">自定义题（可选）</h2>
+  <label>题干</label>
+  <input type="text" id="qzQ" placeholder="如：青蛙的宝宝叫什么？">
+  <label>选项 ①</label><input type="text" id="qzA1" placeholder="必填">
+  <label>选项 ②</label><input type="text" id="qzA2" placeholder="必填">
+  <label>选项 ③</label><input type="text" id="qzA3" placeholder="可选">
+  <label>选项 ④</label><input type="text" id="qzA4" placeholder="可选">
+  <label>正确选项</label>
+  <select id="qzCorrect">
+    <option value="1">①</option><option value="2">②</option>
+    <option value="3">③</option><option value="4">④</option>
+  </select>
+  <label>解析（答错时显示，可选）</label>
+  <input type="text" id="qzTip" placeholder="如：小蝌蚪长大后变青蛙">
+  <button class="btn" onclick="addQuestion()">添加这道题</button>
+  <div id="qzAddMsg" class="msg"></div>
+  <div id="qzList"></div>
+
+  <label>批量导入（题了个题兼容 JSON / CSV 文本，或选文件）</label>
+  <textarea id="qzImportText" rows="4" style="width:100%;padding:9px;border-radius:6px;border:1px solid #2c4a66;background:#0d1a2b;color:#e6eef5;font-size:13px" placeholder='{"items":[{"type":"single","q":"1+1=?","a":["1","2","3","4"],"k":1,"tip":"答案是2"}]}&#10;或 CSV：题干,选项1,选项2,选项3,选项4,正确序号,解析'></textarea>
+  <label>或选择文件（.json / .csv / .txt）</label>
+  <input type="file" id="qzImportFile" accept=".json,.csv,.txt">
+  <button class="btn" onclick="doImport()">导入题库</button>
+  <button class="btn gray" onclick="downloadTemplate('json')">下载 JSON 模板</button>
+  <button class="btn gray" onclick="downloadTemplate('csv')">下载 CSV 模板</button>
+  <a id="qzExportLink" class="btn gray" style="text-decoration:none;display:none" href="#">导出我的题库</a>
+  <div id="qzImportMsg" class="msg"></div>
+</div>
+
+<div id="voiceCard" class="card hidden">
+  <h2>语音助手</h2>
+  <div class="guide">两种模式可同时开：①常驻唤醒——电视麦克风一直听，喊关键词就执行；②按键说话——按遥控语音键后说话（更省电、不易误触，推荐）。关键词列表在下方可增删。</div>
+  <label><input type="checkbox" id="vcWake"> 常驻唤醒（喊「我要唱歌」就开 KTV）</label>
+  <label><input type="checkbox" id="vcKey" checked> 按键说话（按语音键后说，推荐）</label>
+  <label>语音键按键码（默认 231；真机实测不对再改）</label>
+  <input type="number" id="vcKeyCode" min="1" max="999" value="231">
+  <label>唤醒灵敏度阈值（数值小=更容易命中；常驻模式默认 0.35）</label>
+  <input type="number" id="vcThrA" step="0.05" min="0.02" max="0.9" value="0.35">
+  <label>按键说话灵敏度（更灵敏，默认 0.15）</label>
+  <input type="number" id="vcThrB" step="0.05" min="0.02" max="0.9" value="0.15">
+  <button class="btn" onclick="saveVoice()">保存语音设置</button>
+  <div id="vcSetMsg" class="msg"></div>
+
+  <hr style="border:none;border-top:1px solid #22384f;margin:16px 0">
+  <h2 style="font-size:14px;color:#C8D6E5">自定义语音指令</h2>
+  <label>关键词（孩子喊的话，仅限常用汉字/大写英文字母/数字）</label>
+  <input type="text" id="vcKw" placeholder="如：听西游记">
+  <label>动作</label>
+  <select id="vcAct" onchange="onVoiceActChange()">
+    <option value="page">打开页面</option>
+    <option value="app">启动应用</option>
+    <option value="volume">调音量</option>
+    <option value="query">查询</option>
+  </select>
+  <label>参数（页面下拉；非页面动作时填下方自定义参数）</label>
+  <select id="vcArg">
+    <option value="home">首页</option>
+    <option value="movie">影视页</option>
+    <option value="live">直播页</option>
+    <option value="study">学习频道</option>
+    <option value="quiz">答题解锁页</option>
+  </select>
+  <label>自定义参数（app：应用识别词如「麦动」；volume：up / down；query：remain / time）</label>
+  <input type="text" id="vcArgText" placeholder="如：麦动">
+  <button class="btn" onclick="addVoiceCmd()">添加指令</button>
+  <div id="vcAddMsg" class="msg"></div>
+  <div id="vcList"></div>
+</div>
+
+<div id="stateCard" class="card hidden">
+  <h2>设备状态</h2>
+  <div id="stateBox" class="guide"></div>
+</div>
+
+<script>
+var TOKEN = localStorage.getItem('study_token') || '';
+function tokHeader(){ return {'x-study-token': TOKEN}; }
+function setMsg(id, txt, ok){ var el=document.getElementById(id); el.textContent=txt; el.className='msg '+(ok?'ok':'err'); }
+function api(url, method, form, cb){
+  var opt = {method: method||'GET', headers: tokHeader()};
+  if (form) opt.body = form;
+  fetch(url, opt).then(function(r){ return r.json().catch(function(){return {};}); })
+    .then(function(j){ cb && cb(j); }).catch(function(e){ cb && cb({error:'network'}); });
+}
+
+function loadState(){
+  api('/study/state', 'GET', null, function(s){
+    if (!s) return;
+    if (s.hasPassword){ showLogin(); } else { showSetup(); }
+  });
+}
+function showSetup(){ document.getElementById('setupCard').classList.remove('hidden'); }
+function showLogin(){ document.getElementById('loginCard').classList.remove('hidden'); }
+function showMain(){
+  document.getElementById('loginCard').classList.add('hidden');
+  document.getElementById('setupCard').classList.add('hidden');
+  document.getElementById('mainCard').classList.remove('hidden');
+  document.getElementById('transferCard').classList.remove('hidden');
+  document.getElementById('settingCard').classList.remove('hidden');
+  document.getElementById('timeCard').classList.remove('hidden');
+  document.getElementById('deviceCard').classList.remove('hidden');
+  document.getElementById('quizCard').classList.remove('hidden');
+  document.getElementById('voiceCard').classList.remove('hidden');
+  document.getElementById('stateCard').classList.remove('hidden');
+  loadAll();
+}
+function doSetup(){
+  var p = document.getElementById('setupPass').value;
+  if (!p){ setMsg('setupMsg','请先输入密码',false); return; }
+  var f = new FormData(); f.append('passphrase', p);
+  api('/study/setup','POST',f,function(j){
+    if (j && j.ok){ TOKEN=j.token; localStorage.setItem('study_token',TOKEN); showMain(); }
+    else setMsg('setupMsg',(j&&j.message)||'设置失败',false);
+  });
+}
+function doLogin(){
+  var v = document.getElementById('loginPass').value;
+  if(!v){ setMsg('loginMsg','请输入密码',false); return; }
+  var f = new FormData(); f.append('passphrase', v);
+  api('/study/login','POST',f,function(j){
+    if (j && j.token){ TOKEN=j.token; localStorage.setItem('study_token',TOKEN); setMsg('loginMsg',''); showMain(); }
+    else setMsg('loginMsg',(j&&j.message)||'密码错误',false);
+  });
+}
+
+function pushHomework(){
+  var file = document.getElementById('hwFile').files[0];
+  if(!file){ setMsg('hwMsg','请先选择作业素材（图片/MP3/视频）',false); return; }
+  var f = new FormData(); f.append('file', file); f.append('title', document.getElementById('hwTitle').value);
+  api('/study/homework','POST',f,function(j){
+    if (j && j.list){ setMsg('hwMsg','已推送',true); document.getElementById('hwFile').value=''; loadHomework(); }
+    else setMsg('hwMsg',(j&&j.message)||'推送失败',false);
+  });
+}
+function loadHomework(){
+  api('/study/homework/list','GET',null,function(j){
+    var box=document.getElementById('hwList'); box.innerHTML='';
+    if(!j || !j.list || !j.list.length){ box.innerHTML='<div class="guide">还没有作业，先在上面推送。</div>'; return; }
+    j.list.forEach(function(it){
+      var d=document.createElement('div'); d.className='row';
+      var name=document.createElement('div'); name.className='name';
+      var tag=(it.kind==='audio')?'♪':(it.kind==='video')?'▶':'';
+      name.textContent=(it.pinned?'📌 ':'')+(it.date||'')+'  '+(it.title||'(无标题)')+(tag?' '+tag:'');
+      var pin=document.createElement('button'); pin.className='del'; pin.textContent=it.pinned?'取消置顶':'置顶';
+      pin.onclick=function(){ api('/study/homework/pin','POST',form({id:it.id,pin:it.pinned?'0':'1'}),loadHomework); };
+      var del=document.createElement('button'); del.className='del'; del.textContent='删';
+      del.onclick=function(){ api('/study/homework/delete','POST',form({id:it.id}),loadHomework); };
+      d.appendChild(name); d.appendChild(pin); d.appendChild(del); box.appendChild(d);
+    });
+  });
+}
+function form(obj){ var f=new FormData(); Object.keys(obj).forEach(function(k){f.append(k,obj[k]);}); return f; }
+function pushTransfer(){
+  var file = document.getElementById('tfFile').files[0];
+  if(!file){ setMsg('tfMsg','请先选择文件',false); return; }
+  var f = new FormData(); f.append('file', file); f.append('filename', file.name || '');
+  api('/study/upload','POST',f,function(j){
+    if (j && j.list){ setMsg('tfMsg','已推送',true); document.getElementById('tfFile').value=''; loadTransfer(); }
+    else setMsg('tfMsg',(j&&j.message)||'推送失败',false);
+  });
+}
+function loadTransfer(){
+  api('/study/transfer/list','GET',null,function(j){
+    var box=document.getElementById('tfList'); box.innerHTML='';
+    if(!j || !j.items || !j.items.length){ box.innerHTML='<div class="guide">暂无推送文件。</div>'; return; }
+    j.items.forEach(function(it){
+      var d=document.createElement('div'); d.className='row';
+      var n=document.createElement('div'); n.className='name';
+      n.textContent=it.name+'  ('+fmtSize(it.size)+')';
+      var del=document.createElement('button'); del.className='del'; del.textContent='删';
+      del.onclick=function(){ api('/study/transfer/delete','POST',form({id:it.id}),loadTransfer); };
+      d.appendChild(n); d.appendChild(del); box.appendChild(d);
+    });
+  });
+}
+function loadAll(){
+  loadHomework();
+  loadTransfer();
+  loadSettings();
+  loadTime();
+  loadQuiz();
+  loadVoice();
+}
+
+// ---- v2.1.149 语音 ----
+function loadVoice(){
+  api('/study/state','GET',null,function(j){
+    if(!j) return;
+    document.getElementById('vcWake').checked = !!j.voiceWakeEnabled;
+    document.getElementById('vcKey').checked = !!j.voiceKeyEnabled;
+    document.getElementById('vcKeyCode').value = j.voiceKeyCode || 231;
+    document.getElementById('vcThrA').value = j.voiceThresholdA || 0.35;
+    document.getElementById('vcThrB').value = j.voiceThresholdB || 0.15;
+  });
+  loadVoiceCommands();
+}
+function saveVoice(){
+  var f=new FormData();
+  f.append('wakeEnabled', document.getElementById('vcWake').checked ? '1' : '0');
+  f.append('keyEnabled', document.getElementById('vcKey').checked ? '1' : '0');
+  f.append('keyCode', document.getElementById('vcKeyCode').value);
+  f.append('thresholdA', document.getElementById('vcThrA').value);
+  f.append('thresholdB', document.getElementById('vcThrB').value);
+  api('/study/voice/settings','POST',f,function(j){
+    var ok = !!(j && j.voiceWakeEnabled !== undefined);
+    setMsg('vcSetMsg', ok ? '已保存（服务已同步拉起/自停）' : ((j&&j.message)||'保存失败'), ok);
+  });
+}
+function addVoiceCmd(){
+  var kw = document.getElementById('vcKw').value.trim();
+  if(!kw){ setMsg('vcAddMsg','请先填关键词',false); return; }
+  var act = document.getElementById('vcAct').value;
+  var arg = (act === 'page') ? document.getElementById('vcArg').value : document.getElementById('vcArgText').value.trim();
+  if(act !== 'page' && !arg){ setMsg('vcAddMsg','请填自定义参数（app：识别词；volume：up/down；query：remain/time）',false); return; }
+  var f=new FormData();
+  f.append('kw', kw);
+  f.append('act', act);
+  f.append('arg', arg);
+  api('/study/voice/command','POST',f,function(j){
+    if(j && j.ok){ setMsg('vcAddMsg','已添加：喊「'+kw+'」即执行',true); document.getElementById('vcKw').value=''; document.getElementById('vcArgText').value=''; loadVoiceCommands(); }
+    else setMsg('vcAddMsg',(j&&j.message)||'添加失败',false);
+  });
+}
+function onVoiceActChange(){
+  var act = document.getElementById('vcAct').value;
+  document.getElementById('vcArg').style.display = (act === 'page') ? '' : 'none';
+}function loadVoiceCommands(){
+  api('/study/voice/commands','GET',null,function(j){
+    var box=document.getElementById('vcList'); box.innerHTML='';
+    if(!j || !j.items || !j.items.length){ box.innerHTML='<div class="guide">没有指令。</div>'; return; }
+    j.items.forEach(function(it){
+      var d=document.createElement('div'); d.className='row';
+      var n=document.createElement('div'); n.className='name';
+      n.textContent='“'+(it.kw||'')+'” → '+(it.act||'')+' / '+(it.arg||'')+(it.encoded?'（可编码✓）':'（无法编码✗）');
+      var tog=document.createElement('button'); tog.className='del'; tog.textContent=it.on?'停':'启';
+      tog.onclick=function(){ api('/study/voice/command/toggle','POST',form({id:it.id,on:it.on?'0':'1'}),loadVoiceCommands); };
+      var del=document.createElement('button'); del.className='del'; del.textContent='删';
+      del.onclick=function(){ api('/study/voice/command/delete','POST',form({id:it.id}),loadVoiceCommands); };
+      d.appendChild(n); d.appendChild(tog); d.appendChild(del); box.appendChild(d);
+    });
+  });
+}
+function loadTime(){
+  api('/study/state','GET',null,function(j){
+    if(!j) return;
+    document.getElementById('swTime').checked = !!j.timeEnabled;
+    document.getElementById('timeLimit').value = j.dailyLimitMinutes || 60;
+    var info = '剩余 '+(j.remainingMinutes||0)+' 分钟 / 上限 '+(j.dailyLimitMinutes||60)+' 分钟';
+    if(j.bonusMinutes>0) info += ' + 答题解锁赠 '+(j.bonusMinutes||0)+' 分钟';
+    if(j.usedMinutes>0) info += '（已用 '+(j.usedMinutes||0)+' 分钟）';
+    if (j.locked) info += '　【已锁定】';
+    document.getElementById('timeInfo').textContent = info;
+    document.getElementById('swWatch').checked = !!j.deviceWatchEnabled;
+    document.getElementById('swBootLaunch').checked = !!j.bootLaunchEnabled;
+    document.getElementById('swBgClean').checked = !!j.bgCleanEnabled;
+    document.getElementById('watchInfo').textContent = '识别能力：无障碍 '+(j.accessibilityOn?'已开启':'未开启')+' · 使用情况 '+(j.usageStatsOn?'已授权':'未授权');
+    document.getElementById('swHwExempt').checked = !!j.homeworkExempt;
+  });
+}
+function doHwExempt(){
+  var f = new FormData(); f.append('action','setHomeworkExempt'); f.append('minutes', document.getElementById('swHwExempt').checked?'1':'0');
+  api('/study/remote','POST',f,function(j){ setMsg('timeMsg','抄作业不计时已'+(j && j.homeworkExempt?'开启':'关闭'),true); loadTime(); });
+}
+function doWatch(){
+  var f = new FormData(); f.append('action','setDeviceWatch'); f.append('minutes', document.getElementById('swWatch').checked?'1':'0');
+  api('/study/remote','POST',f,function(j){ setMsg('watchMsg','整机管控已'+(j && j.deviceWatchEnabled?'开启':'关闭'),true); loadTime(); });
+}
+function doBootLaunch(){
+  var f = new FormData(); f.append('action','setBootLaunch'); f.append('minutes', document.getElementById('swBootLaunch').checked?'1':'0');
+  api('/study/remote','POST',f,function(j){ setMsg('watchMsg','开机自启已'+(j && j.bootLaunchEnabled?'开启':'关闭'),true); loadTime(); });
+}
+function doBgClean(){
+  var f = new FormData(); f.append('action','setBgClean'); f.append('minutes', document.getElementById('swBgClean').checked?'1':'0');
+  api('/study/remote','POST',f,function(j){ setMsg('watchMsg','后台清理已'+(j && j.bgCleanEnabled?'开启':'关闭'),true); loadTime(); });
+}
+function doEnable(){
+  var f = new FormData(); f.append('action','enable'); f.append('minutes', document.getElementById('swTime').checked?'1':'0');
+  api('/study/remote','POST',f,function(j){ setMsg('timeMsg','限时已'+(j && j.timeEnabled?'开启':'关闭'),true); loadTime(); });
+}
+function doSetDaily(){
+  var m = parseInt(document.getElementById('timeLimit').value || '60', 10) || 60;
+  var f = new FormData(); f.append('action','setDaily'); f.append('minutes', m);
+  api('/study/remote','POST',f,function(j){ setMsg('timeMsg','已保存每日上限 '+m+' 分钟',true); loadTime(); });
+}
+function doUnlock(){
+  var m = parseInt(document.getElementById('unlockMin').value || '0', 10) || 0;
+  var f = new FormData(); f.append('action','unlock'); f.append('minutes', m);
+  api('/study/remote','POST',f,function(j){ setMsg('timeMsg','已解锁 / 赠时 '+m+' 分钟',true); loadTime(); });
+}
+function doLockNow(){
+  var f = new FormData(); f.append('action','lock');
+  api('/study/remote','POST',f,function(j){ setMsg('timeMsg','已立即锁定',true); loadTime(); });
+}
+
+function loadSettings(){
+  api('/study/state','GET',null,function(j){
+    if(!j) return;
+    document.getElementById('swStudy').checked = !!j.studyChannelVisible;
+    document.getElementById('swTransfer').checked = !!j.transferChannelVisible;
+    document.getElementById('swDuanju').checked = !!j.duanjuChannelVisible;
+    document.getElementById('swHongguo').checked = !!j.hongguoChannelVisible;
+    document.getElementById('liveEntry').value = String(j.liveEntryMode == null ? 2 : j.liveEntryMode);
+    document.getElementById('stateBox').innerHTML='版本 '+j.version+'<br>电视地址 http://'+j.ip+':'+j.port+'<br>作业 '+j.homework+' 条 / 文件 '+j.transfer+' 条';
+  });
+}
+function saveSettings(){
+  var f=new FormData();
+  f.append('studyChannelVisible', document.getElementById('swStudy').checked?'1':'0');
+  f.append('transferChannelVisible', document.getElementById('swTransfer').checked?'1':'0');
+  f.append('duanjuChannelVisible', document.getElementById('swDuanju').checked?'1':'0');
+  f.append('hongguoChannelVisible', document.getElementById('swHongguo').checked?'1':'0');
+  f.append('liveEntry', document.getElementById('liveEntry').value);
+  api('/study/settings','POST',f,function(j){ setMsg('setMsg','已保存，回电视首页生效',true); });
+}
+function fmtSize(b){ if(b<1024)return b+'B'; if(b<1048576)return (b/1024).toFixed(1)+'KB'; return (b/1048576).toFixed(1)+'MB'; }
+
+// ---- v2.1.148：题库 · 答题解锁 ----
+function loadQuiz(){
+  api('/study/state','GET',null,function(j){
+    if(!j) return;
+    document.getElementById('qzGroup').value = j.quizGroupSize || 10;
+    document.getElementById('qzRate').value = j.quizPassRate || 70;
+    document.getElementById('qzUnlock').value = j.quizUnlockMin || 15;
+    document.getElementById('qzMath').value = String(j.quizMathMax || 20);
+    var ex = document.getElementById('qzExportLink');
+    ex.href = '/study/quiz/export?t=' + encodeURIComponent(TOKEN);
+    ex.style.display = 'inline-block';
+    ex.setAttribute('download','feifan-quiz-bank.json');
+  });
+  loadQuestions();
+}
+function saveQuiz(){
+  var f=new FormData();
+  f.append('groupSize', document.getElementById('qzGroup').value);
+  f.append('passRate', document.getElementById('qzRate').value);
+  f.append('unlockMin', document.getElementById('qzUnlock').value);
+  f.append('mathMax', document.getElementById('qzMath').value);
+  api('/study/quiz/settings','POST',f,function(j){
+    setMsg('qzSetMsg', j && j.quizGroupSize ? '已保存：每组 '+j.quizGroupSize+' 题 · 答对 '+j.quizPassRate+'% 过关 · 解锁 '+j.quizUnlockMin+' 分钟' : ((j&&j.message)||'保存失败'), !!(j&&j.quizGroupSize));
+  });
+}
+function addQuestion(){
+  var q = document.getElementById('qzQ').value.trim();
+  if(!q){ setMsg('qzAddMsg','请先写题干',false); return; }
+  var f=new FormData();
+  f.append('q', q);
+  ['1','2','3','4'].forEach(function(i){ f.append('a'+i, document.getElementById('qzA'+i).value); });
+  f.append('correct', document.getElementById('qzCorrect').value);
+  f.append('tip', document.getElementById('qzTip').value);
+  api('/study/quiz/question','POST',f,function(j){
+    if(j && j.ok){ setMsg('qzAddMsg','已添加',true); ['qzQ','qzA1','qzA2','qzA3','qzA4','qzTip'].forEach(function(id){document.getElementById(id).value='';}); loadQuestions(); }
+    else setMsg('qzAddMsg',(j&&j.message)||'添加失败',false);
+  });
+}
+function loadQuestions(){
+  api('/study/quiz/questions','GET',null,function(j){
+    var box=document.getElementById('qzList'); box.innerHTML='';
+    if(!j || !j.items || !j.items.length){ box.innerHTML='<div class="guide">还没有自定义题；不添加也行，内置题库照常出题。</div>'; return; }
+    j.items.forEach(function(it){
+      var d=document.createElement('div'); d.className='row';
+      var n=document.createElement('div'); n.className='name';
+      var label = (it.q||'').length>28 ? (it.q||'').slice(0,28)+'…' : (it.q||'');
+      n.textContent=label;
+      var del=document.createElement('button'); del.className='del'; del.textContent='删';
+      del.onclick=function(){ api('/study/quiz/question/delete','POST',form({id:it.id}),loadQuestions); };
+      d.appendChild(n); d.appendChild(del); box.appendChild(d);
+    });
+  });
+}
+function doImport(){
+  var file = document.getElementById('qzImportFile').files[0];
+  if(file){
+    var rd = new FileReader();
+    rd.onload = function(){ parseAndImport(String(rd.result||'')); };
+    rd.readAsText(file, 'utf-8');
+    return;
+  }
+  var text = document.getElementById('qzImportText').value.trim();
+  if(!text){ setMsg('qzImportMsg','请粘贴题库内容或选择文件',false); return; }
+  parseAndImport(text);
+}
+function parseAndImport(text){
+  var items = null;
+  try {
+    var j = JSON.parse(text);
+    items = j.items || (j.length ? j : null);
+  } catch(e) {
+    items = parseCsv(text);
+  }
+  if(!items || !items.length){ setMsg('qzImportMsg','没有解析到题目（支持题了个题 JSON 或 CSV）',false); return; }
+  var f=new FormData(); f.append('json', JSON.stringify({items: items}));
+  api('/study/quiz/import','POST',f,function(j){
+    if(j && j.ok){ setMsg('qzImportMsg','已导入 '+j.added+' 题',true); document.getElementById('qzImportText').value=''; document.getElementById('qzImportFile').value=''; loadQuestions(); }
+    else setMsg('qzImportMsg',(j&&j.message)||'导入失败',false);
+  });
+}
+/** CSV 固定列序：题干,选项1,选项2,选项3,选项4,正确序号(1-4),解析（选项可留空、解析列可省） */
+function parseCsv(text){
+  var lines = text.split(/\r?\n/);
+  var items = [];
+  for (var i=0;i<lines.length;i++){
+    var ln = lines[i].trim();
+    if(!ln) continue;
+    var cols = splitCsvLine(ln);
+    if(i===0 && /题干|问题|question/i.test(cols[0]||'')) continue;
+    if(cols.length < 6) continue;
+    var a=[];
+    for(var k=1;k<=4;k++){ if(cols[k]) a.push(cols[k]); }
+    if(a.length<2) continue;
+    var correct = parseInt(cols[5] || '1',10) || 1;
+    var it = {type:'single', q:cols[0], a:a, k:Math.max(0,Math.min(correct-1,a.length-1))};
+    if(cols[6]) it.tip = cols[6];
+    items.push(it);
+  }
+  return items;
+}
+function splitCsvLine(line){
+  var out=[],cur='',inQ=false;
+  for(var i=0;i<line.length;i++){
+    var c=line[i];
+    if(c==='"'){ if(inQ && line[i+1]==='"'){cur+='"';i++;} else inQ=!inQ; }
+    else if(c===',' && !inQ){ out.push(cur.trim()); cur=''; }
+    else cur+=c;
+  }
+  out.push(cur.trim());
+  return out;
+}
+function downloadTemplate(kind){
+  var name = '题库模板.'+kind;
+  var content;
+  if(kind==='json'){
+    content = '{\n  "items": [\n    {"type":"single","q":"示例题干？","a":["选项①","选项②","选项③","选项④"],"k":0,"tip":"解析（可选）"},\n    {"type":"boolean","q":"判断题：一年有四个季节。","k":0,"tip":"春夏秋冬共四季"}\n  ]\n}\n';
+  } else {
+    content = '题干,选项1,选项2,选项3,选项4,正确序号,解析\n示例题干？,选项一,选项二,,,1,答错时显示的解析\n';
+  }
+  var blob = new Blob([content], {type:'text/plain;charset=utf-8'});
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  document.body.appendChild(a); a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(a.href);
+}
+loadState();
+</script>
+</body>
+</html>

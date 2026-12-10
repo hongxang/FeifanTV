@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- halo v2.1.120：玻璃圆钮背景 selector（焦点亮白 / 常态半透明） -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_focused="true" android:drawable="@drawable/bg_glass_circle_focus" />
+    <item android:drawable="@drawable/bg_glass_circle_normal" />
+</selector>

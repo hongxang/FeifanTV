@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="230dp"
+    android:layout_margin="6dp"
+    android:background="@drawable/shape_hongguo_item_focus"
+    android:focusable="true">
+    <!-- v2.1.185：焦点描边顶层叠加层——182/184 的 background 描边被海报(180dp)+
+         文字条(50dp)=230dp 全覆盖，5dp 粗边完全看不见（视觉模型实锤只剩图片杂边）；
+         5.1 foreground 也画在子 view 之下（首页大窗 yspFocusOverlay 同款教训），
+         唯一正解=顶层 overlay，焦点联动显隐（convert 挂 OnFocusChangeListener）。 -->
+    <View
+        android:id="@+id/dramaFocusOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/shape_hongguo_focus_ring"
+        android:visibility="invisible" />
+
+    <ImageView
+        android:id="@+id/drama_cover"
+        android:layout_width="match_parent"
+        android:layout_height="180dp"
+        android:scaleType="centerCrop"
+        android:src="#333355" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:layout_gravity="bottom"
+        android:background="#CC000000"
+        android:gravity="center_vertical"
+        android:orientation="vertical"
+        android:paddingLeft="8dp"
+        android:paddingRight="8dp">
+
+        <TextView
+            android:id="@+id/drama_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="短剧标题"
+            android:textColor="#FFFFFF"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/drama_sub"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text=""
+            android:textColor="#80FFFFFF"
+            android:textSize="11sp" />
+    </LinearLayout>
+</FrameLayout>

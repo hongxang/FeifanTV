@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    壁纸下半部分：城市剪影 + 水面。
+    画布 960×200（dp），底边贴屏幕底；因为固定画布 960×540dp，直接用 1:1 的 viewport，
+    上下左右都不会被拉伸。整幅只用平涂色块（VectorDrawable 的 <gradient> 要 API 24，
+    这里保持 minSdk 21 可用），水面用几层不同明度的色带模拟渐变。
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="960dp"
+    android:height="200dp"
+    android:viewportWidth="960"
+    android:viewportHeight="200">
+
+    <!-- 水面（地平线 y=86，往下到画面底） -->
+    <path android:fillColor="#26334E"
+        android:pathData="M0,86 L960,86 L960,200 L0,200 Z" />
+    <path android:fillColor="#42587F"
+        android:pathData="M0,88 L960,88 L960,106 L0,106 Z" />
+    <path android:fillColor="#31435F"
+        android:pathData="M0,108 L960,108 L960,144 L0,144 Z" />
+    <path android:fillColor="#1B2437"
+        android:pathData="M0,146 L960,146 L960,200 L0,200 Z" />
+
+    <!-- 水面的几道横向反光 -->
+    <path android:fillColor="#FFFFFF" android:fillAlpha="0.07"
+        android:pathData="M120,100 L400,100 L400,103 L120,103 Z" />
+    <path android:fillColor="#FFFFFF" android:fillAlpha="0.05"
+        android:pathData="M520,116 L860,116 L860,119 L520,119 Z" />
+    <path android:fillColor="#FFFFFF" android:fillAlpha="0.04"
+        android:pathData="M60,132 L300,132 L300,135 L60,135 Z" />
+
+    <!-- 远景低矮楼群（浅一档，拉开层次） -->
+    <path android:fillColor="@color/silhouette_far"
+        android:pathData="M0,72 L118,72 L118,58 L204,58 L204,74 L302,74 L302,62 L392,62 L392,76 L604,76 L604,60 L702,60 L702,74 L806,74 L806,56 L902,56 L902,72 L960,72 L960,86 L0,86 Z" />
+
+    <!-- 近景建筑群：左侧、中央圆顶地标、右侧 -->
+    <path android:fillColor="@color/silhouette"
+        android:pathData="M30,86 L30,34 L96,34 L96,86 Z
+                          M96,86 L96,20 L150,20 L150,86 Z
+                          M150,86 L150,44 L196,44 L196,86 Z
+                          M196,86 L196,26 L248,26 L248,86 Z
+                          M248,86 L248,52 L300,52 L300,86 Z
+                          M452,86 L452,46 L548,46 L548,86 Z
+                          M452,46 Q500,-10 548,46 Z
+                          M495,12 L505,12 L505,20 L495,20 Z
+                          M640,86 L640,48 L690,48 L690,86 Z
+                          M690,86 L690,30 L742,30 L742,86 Z
+                          M742,86 L742,16 L800,16 L800,86 Z
+                          M800,86 L800,38 L856,38 L856,86 Z
+                          M856,86 L856,22 L930,22 L930,86 Z" />
+
+    <!-- 楼里零星亮着的窗（黄昏点灯的感觉） -->
+    <path android:fillColor="@color/rating_amber" android:fillAlpha="0.5"
+        android:pathData="M44,46 L54,46 L54,54 L44,54 Z
+                          M70,62 L80,62 L80,70 L70,70 Z
+                          M110,34 L120,34 L120,42 L110,42 Z
+                          M128,58 L138,58 L138,66 L128,66 Z
+                          M212,40 L222,40 L222,48 L212,48 Z
+                          M228,64 L238,64 L238,72 L228,72 Z
+                          M470,60 L480,60 L480,68 L470,68 Z
+                          M516,60 L526,60 L526,68 L516,68 Z
+                          M706,44 L716,44 L716,52 L706,52 Z
+                          M760,32 L770,32 L770,40 L760,40 Z
+                          M818,52 L828,52 L828,60 L818,60 Z
+                          M874,38 L884,38 L884,46 L874,46 Z" />
+
+    <!-- 建筑在水里的竖向倒影 -->
+    <path android:fillColor="#0C1322" android:fillAlpha="0.35"
+        android:pathData="M30,88 L30,116 L300,116 L300,88 Z
+                          M452,88 L452,120 L548,120 L548,88 Z
+                          M640,88 L640,118 L930,118 L930,88 Z" />
+</vector>

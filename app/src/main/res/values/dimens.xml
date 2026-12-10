@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="ts_10">10mm</dimen>
+    <dimen name="ts_12">12mm</dimen>
+    <dimen name="ts_14">14mm</dimen>
+    <dimen name="ts_15">15mm</dimen>
+    <dimen name="ts_16">16mm</dimen>
+    <dimen name="ts_18">18mm</dimen>
+    <dimen name="ts_20">20mm</dimen>
+    <dimen name="ts_22">22mm</dimen>
+    <dimen name="ts_24">24mm</dimen>
+    <dimen name="ts_26">26mm</dimen>
+    <dimen name="ts_30">30mm</dimen>
+    <dimen name="ts_34">34mm</dimen>
+    <dimen name="ts_36">36mm</dimen>
+    <dimen name="ts_40">40mm</dimen>
+    <dimen name="ts_50">50mm</dimen>
+
+    <dimen name="vs_4_">-4mm</dimen>
+    <dimen name="vs_20_">-20mm</dimen>
+
+    <dimen name="vs_0">0mm</dimen>
+    <dimen name="vs_1">1mm</dimen>
+    <dimen name="vs_2">2mm</dimen>
+    <dimen name="vs_3">3mm</dimen>
+    <dimen name="vs_4">4mm</dimen>
+    <dimen name="vs_5">5mm</dimen>
+    <dimen name="vs_6">6mm</dimen>
+    <dimen name="vs_8">8mm</dimen>
+    <dimen name="vs_10">10mm</dimen>
+    <dimen name="vs_12">12mm</dimen>
+    <dimen name="vs_14">14mm</dimen>
+    <dimen name="vs_15">15mm</dimen>
+    <dimen name="vs_20">20mm</dimen>
+    <dimen name="vs_25">25mm</dimen>
+    <dimen name="vs_30">30mm</dimen>
+    <dimen name="vs_33">33mm</dimen>
+    <dimen name="vs_35">35mm</dimen>
+    <dimen name="vs_40">40mm</dimen>
+    <dimen name="vs_45">45mm</dimen>
+    <dimen name="vs_50">50mm</dimen>
+    <dimen name="vs_55">55mm</dimen>
+    <dimen name="vs_60">60mm</dimen>
+    <dimen name="vs_70">70mm</dimen>
+    <dimen name="vs_80">80mm</dimen>
+    <dimen name="vs_90">90mm</dimen>
+    <dimen name="vs_95">95mm</dimen>
+    <dimen name="vs_100">100mm</dimen>
+    <dimen name="vs_110">110mm</dimen>
+    <dimen name="vs_120">120mm</dimen>
+    <dimen name="vs_128">128mm</dimen>
+    <dimen name="vs_140">140mm</dimen>
+    <dimen name="vs_150">150mm</dimen>
+    <dimen name="vs_160">160mm</dimen>
+    <dimen name="vs_180">180mm</dimen>
+    <dimen name="vs_185">185mm</dimen>
+    <dimen name="vs_190">190mm</dimen>
+    <dimen name="vs_200">200mm</dimen>
+    <dimen name="vs_214">214mm</dimen>
+    <dimen name="vs_225">225mm</dimen>
+    <dimen name="vs_240">240mm</dimen>
+    <dimen name="vs_260">260mm</dimen>
+    <dimen name="vs_280">280mm</dimen>
+    <dimen name="vs_300">300mm</dimen>
+    <dimen name="vs_340">340mm</dimen>
+    <dimen name="vs_400">400mm</dimen>
+    <dimen name="vs_420">420mm</dimen>
+    <dimen name="vs_440">440mm</dimen>
+    <dimen name="vs_460">460mm</dimen>
+    <dimen name="vs_480">480mm</dimen>
+    <dimen name="vs_530">530mm</dimen>
+    <dimen name="vs_600">600mm</dimen>
+    <dimen name="vs_640">640mm</dimen>
+    <dimen name="vs_720">720mm</dimen>
+    <dimen name="vs_960">960mm</dimen>
+
+    <!-- ═══ v2.1.109 首页桌面化：设计稿尺寸（960x540dp 画布）═══ -->
+    <dimen name="brand_mark_text">26sp</dimen>
+    <dimen name="brand_sub_text">13sp</dimen>
+    <dimen name="status_text">14sp</dimen>
+    <dimen name="online_dot">8dp</dimen>
+    <dimen name="pill_radius">15dp</dimen>
+    <dimen name="focus_stroke">2dp</dimen>
+    <dimen name="card_radius">14dp</dimen>
+    <dimen name="card_header_text">15sp</dimen>
+    <dimen name="card_more_text">13sp</dimen>
+    <dimen name="space_card_pad">12dp</dimen>
+    <dimen name="space_card_header_gap">8dp</dimen>
+    <dimen name="nav_item_min_width">76dp</dimen>
+    <dimen name="nav_item_pad_h">22dp</dimen>
+    <dimen name="nav_item_gap">10dp</dimen>
+    <dimen name="live_inner_pad">18dp</dimen>
+    <dimen name="live_badge_pad_h">10dp</dimen>
+    <dimen name="live_badge_pad_v">4dp</dimen>
+    <dimen name="live_badge_text">13sp</dimen>
+    <dimen name="app_strip_pad">14dp</dimen>
+    <dimen name="app_strip_radius">16dp</dimen>
+    <dimen name="hint_text">13sp</dimen>
+
+    <!-- ═══ v2.1.119 新版设计稿（电视首页桌面 (1).html，1920x1080 → /2 换算）═══ -->
+    <!-- v2.1.121：hero_height 移除（真机反馈：hero 定死 100dp 挤压频道列表，改 wrap_content） -->
+    <dimen name="hero_clock_text">60sp</dimen>
+    <dimen name="hero_date_text">15sp</dimen>
+    <dimen name="pill_height">30dp</dimen>
+    <dimen name="focus_warm_stroke">2.5dp</dimen>
+    <dimen name="focus_glow_width">6dp</dimen>
+    <dimen name="app_tile_height">56dp</dimen>
+    <dimen name="app_tile_radius">12dp</dimen>
+    <!-- v2.1.165 Apple TV Shelf 图标：大图标大圆角（老洪需求：图标全铺满） -->
+    <dimen name="atv_icon_size">76dp</dimen>
+    <dimen name="atv_icon_radius">15dp</dimen>
+    <dimen name="atv_name_text">10sp</dimen>
+    <dimen name="app_name_text">12sp</dimen>
+    <dimen name="poster_w">84dp</dimen>
+    <dimen name="poster_h">78dp</dimen>
+    <dimen name="poster_radius">10dp</dimen>
+    <dimen name="live_window_radius">13dp</dimen>
+
+    <!-- ═══ v2.1.120 halo 移植（横向 hero + 玻璃钮 + 玻璃 Dock）═══ -->
+    <!-- v2.1.121：hero_greeting_text 移除（问候语行已删，老洪真机反馈） -->
+    <dimen name="hero_lunar_text">12sp</dimen>
+    <dimen name="hero_weather_text">13sp</dimen>
+    <dimen name="glass_btn_size">46dp</dimen>
+</resources>

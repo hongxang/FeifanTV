@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v2.1.184（老洪：焦点太细看不清）：暖橙加强版——
+     5dp 全不透明实描边 + 10dp 外发光 + 更亮底色（旧 2.5dp 太细）。 -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_focused="true">
+        <layer-list>
+            <item>
+                <shape>
+                    <corners android:radius="4dp" />
+                    <solid android:color="#00000000" />
+                    <stroke android:width="10dp" android:color="#4DFFC680" />
+                </shape>
+            </item>
+            <item>
+                <shape>
+                    <corners android:radius="4dp" />
+                    <solid android:color="#66FFC680" />
+                    <stroke android:width="5dp" android:color="#FFFFC680" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+    <item>
+        <shape>
+            <corners android:radius="4dp" />
+            <solid android:color="#252540" />
+        </shape>
+    </item>
+</selector>

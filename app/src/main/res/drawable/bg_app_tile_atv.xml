@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v2.1.166 Apple TV 常用应用图标（老洪定稿：布局同原玻璃 Dock，图标铺满格子，
+     名称焦点停留时显示）。
+     常态 = 半透明白卡片（同原 tile 视觉）；焦点 = 暖橙外发光圈 + 暖橙实描边 + 提亮底。 -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_focused="true">
+        <layer-list>
+            <item>
+                <shape android:shape="rectangle">
+                    <solid android:color="#00000000" />
+                    <stroke android:width="@dimen/focus_glow_width" android:color="@color/focus_glow_warm" />
+                    <corners android:radius="@dimen/atv_icon_radius" />
+                </shape>
+            </item>
+            <item>
+                <shape android:shape="rectangle">
+                    <solid android:color="#26FFFFFF" />
+                    <stroke android:width="@dimen/focus_warm_stroke" android:color="@color/focus_ring_warm" />
+                    <corners android:radius="@dimen/atv_icon_radius" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/tile_bg_normal" />
+            <corners android:radius="@dimen/atv_icon_radius" />
+        </shape>
+    </item>
+</selector>

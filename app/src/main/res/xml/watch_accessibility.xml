@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v2.1.146 整机管控：订阅窗口切换事件识别前台应用。
+     v2.1.149 语音 B 模式：canRequestFilterKeyEvents 拦语音键触发按键说话。
+     v2.1.173（题了个题最新代码对齐）：
+     ① canRetrieveWindowContent=true——防卸载弹窗识别（读窗口文本"卸载 非凡TV"）与
+       rootInActiveWindow 兜底读前台（长时间不切 App 时不靠陈旧缓存）都需要它；
+     ② 按键过滤改"按需开启"：常开 FLAG_REQUEST_FILTER_KEY_EVENTS 会让全部按键改走
+       无障碍通路，部分固件（题了个题 #162 海信 VIDAA 实锤，TCL 同族风险）厂商音量
+       面板失效退回 AOSP 白卡片。服务连上时默认关，语音键模式开启才由
+       VoicePrefs 动态打开（setServiceInfo）。
+     ③ 补 typeWindowsChanged：窗口增删事件辅助 0 尺寸门自检。 -->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:accessibilityEventTypes="typeWindowStateChanged|typeWindowsChanged"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:notificationTimeout="100"
+    android:canRetrieveWindowContent="true"
+    android:canRequestFilterKeyEvents="true"
+    android:description="@string/watch_accessibility_desc" />

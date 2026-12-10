@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- halo v2.1.120：壁纸 4（森绿天光 + 同款城市水面 + 上下压暗） -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/bg_sky_4" />
+    <item android:drawable="@drawable/bg_wallpaper_art" android:gravity="bottom" />
+    <item android:drawable="@drawable/bg_scrim_bottom" />
+    <item android:drawable="@drawable/bg_scrim_top" />
+</layer-list>

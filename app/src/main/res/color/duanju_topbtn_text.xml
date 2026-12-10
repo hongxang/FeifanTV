@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v2.1.157：短剧页顶栏按钮字色——焦点态黑字（暖橙底可读），常态白字 -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_focused="true" android:color="#FF181322" />
+    <item android:color="#FFFFFFFF" />
+</selector>

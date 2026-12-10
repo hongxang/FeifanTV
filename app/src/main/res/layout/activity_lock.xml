@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:background="#101a2b"
+    android:padding="48dp">
+
+    <TextView
+        android:id="@+id/lockTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="今日观看时间已用完"
+        android:textSize="26sp"
+        android:textStyle="bold"
+        android:textColor="#F2B45C" />
+
+    <TextView
+        android:id="@+id/lockSub"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:text="先完成学习任务，或请家长解锁"
+        android:textSize="16sp"
+        android:textColor="#C8D6E5" />
+
+    <TextView
+        android:id="@+id/lockAddr"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="40dp"
+        android:textSize="14sp"
+        android:lineSpacingExtra="4dp"
+        android:gravity="center"
+        android:textColor="#7FA0C4" />
+
+    <!-- v2.1.148（Phase 3 题库）：孩子自助入口——答题过关即解锁观看时间 -->
+    <Button
+        android:id="@+id/lockQuiz"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="36dp"
+        android:minWidth="320dp"
+        android:minHeight="60dp"
+        android:padding="14dp"
+        android:text="答题解锁  ·  做完一组题解锁观看时间"
+        android:textSize="18sp"
+        android:textColor="#EAF4FF"
+        android:background="@drawable/shape_focus_mint" />
+</LinearLayout>

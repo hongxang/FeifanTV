@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v2.1.125 壁纸6·蓝天（老洪需求：默认换蓝天/星空，原城市剪影方框感与中间卡片冲突）——
+     纯天蓝三段渐变，无任何图案纹理，与前景卡片零冲突；上下 scrim 保可读性 -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:type="linear"
+                android:angle="270"
+                android:startColor="#1E5FA8"
+                android:centerColor="#4E93D6"
+                android:centerY="0.55"
+                android:endColor="#9CC8EE" />
+        </shape>
+    </item>
+    <item android:drawable="@drawable/bg_scrim_bottom" />
+    <item android:drawable="@drawable/bg_scrim_top" />
+</layer-list>

@@ -1,0 +1,361 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    package="com.github.tvbox.osc">
+
+    <uses-feature
+        android:name="android.hardware.touchscreen"
+        android:required="false" />
+    <uses-feature
+        android:name="android.software.leanback"
+        android:required="false" />
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES"
+        tools:ignore="QueryAllPackagesPermission" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <!-- v2.1.146 整机管控（方案B） -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission
+        android:name="android.permission.PACKAGE_USAGE_STATS"
+        tools:ignore="ProtectedPermissions" />
+    <!-- v2.1.149 语音助手：录音（Android 5.1 无运行时权限机制，装机即授） -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+
+    <queries>
+        <intent>
+            <action android:name=".ui.activity.AppsActivity" />
+        </intent>
+    </queries>
+
+    <application
+        android:name=".base.App"
+        android:allowBackup="true"
+        android:configChanges="orientation|keyboardHidden|screenSize"
+        android:hardwareAccelerated="true"
+        android:icon="@drawable/app_icon"
+        android:banner="@drawable/app_banner"
+        android:label="@string/app_name"
+        android:largeHeap="true"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:supportsRtl="true"
+        android:extractNativeLibs="true"
+        android:theme="@style/AppTheme.NoActionBar"
+        android:requestLegacyExternalStorage="true"
+        android:usesCleartextTraffic="true">
+
+        <!-- v2.1.120 halo 移植：launcher 化（照抄 aerial-tv standard 声明）。
+             singleTask+clearTaskOnLaunch：按遥控器 HOME 永远回到本页根任务；
+             合体 filter：HOME/COMMON_HOME/LAUNCHER 同列，普通 HOME 意图照常命中，
+             CVTE（HOME+COMMON_HOME）与 NEWBOX（HOME+LAUNCHER）也不漏；
+             第二 filter 的 HOME.CC 是酷开/创维私有 Home 类别，其固件按它挑桌面。 -->
+        <activity
+            android:name=".ui.activity.HomeActivity"
+            android:screenOrientation="sensorLandscape"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:stateNotNeeded="true"
+            android:clearTaskOnLaunch="true"
+            android:excludeFromRecents="true"
+            android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation" >
+            <!-- v2.1.150：去 HOME 化。TCL p32ac ROM 的 LauncherStrategy 拒装任何非 TCL 平台签名
+                 的桌面应用（Mac 签名/隔壁签名全新安装一律拦，老洪 11-04 合的历史包同被拒；
+                 实测去掉 HOME 后同码可装，旁证：麦动KTV 无 HOME 当年 session 直装成功）。
+                 LAUNCHER/LEANBACK_LAUNCHER 保留，电视应用列表照常打开；HOME 键回 TCL 原生桌面。
+                 恢复桌面身份需 TCL 工程模式或标签白名单值，另行研究。 -->
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".ui.activity.PlayActivity"
+            android:screenOrientation="sensorLandscape"
+            android:supportsPictureInPicture="true"
+            android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation" />
+        <activity
+            android:name=".ui.activity.DetailActivity"
+            android:screenOrientation="sensorLandscape"
+            android:supportsPictureInPicture="true"
+            android:launchMode="singleTask"
+            android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation" />
+        <activity
+            android:name=".ui.activity.HistoryActivity"
+            android:screenOrientation="sensorLandscape" />
+        <activity
+            android:name=".ui.activity.LivePlayActivity"
+            android:screenOrientation="sensorLandscape"
+            android:supportsPictureInPicture="true"
+            android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation" />
+        <!-- v2.1.139：IPTV 独立频道（福建电信 assets 内置秒开） -->
+        <activity
+            android:name=".ui.activity.IptvLiveActivity"
+            android:theme="@android:style/Theme.Black.NoTitleBar"
+            android:screenOrientation="sensorLandscape"
+            android:hardwareAccelerated="true"
+            android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activity.CollectActivity"
+            android:screenOrientation="sensorLandscape" />
+        <activity
+            android:name=".ui.activity.PushActivity"
+            android:screenOrientation="sensorLandscape" />
+        <activity
+            android:name=".ui.activity.DriveActivity"
+            android:screenOrientation="sensorLandscape" />
+        <activity
+            android:name=".ui.activity.SearchActivity"
+            android:windowSoftInputMode="stateHidden"
+            android:screenOrientation="sensorLandscape" />
+        <activity
+            android:name=".ui.activity.FastSearchActivity"
+            android:windowSoftInputMode="stateHidden"
+            android:screenOrientation="sensorLandscape" 
+            android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation" />
+        <activity
+            android:name=".ui.activity.AppsActivity"
+            android:screenOrientation="sensorLandscape" />
+        <activity
+            android:name=".ui.activity.SettingActivity"
+            android:screenOrientation="sensorLandscape" />
+        <!-- v2.1.84：短剧之家（13站源，照抄短剧之家 v2.0.67 Go 核心 FFI 直调） -->
+        <activity
+            android:name=".ui.activity.DuanjuHomeActivity"
+            android:screenOrientation="sensorLandscape" />
+        <!-- v2.1.131：红果独立频道（继承 DuanjuHomeActivity，恒红果源；迁入 :hongguo 进程装官方核 core1，体制对齐聚合 v10148） -->
+        <activity
+            android:name=".ui.activity.HongguoHomeActivity"
+            android:process=":hongguo"
+            android:screenOrientation="sensorLandscape" />
+        <activity
+            android:name=".ui.activity.DuanjuDetailActivity"
+            android:screenOrientation="sensorLandscape" />
+        <activity
+            android:name=".ui.activity.DuanjuPlayActivity"
+            android:screenOrientation="sensorLandscape"
+            android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation" />
+        <!-- v2.1.131：红果详情/播放页（:hongguo 进程内闭环，体制对齐聚合） -->
+        <activity
+            android:name=".ui.activity.HongguoDuanjuDetailActivity"
+            android:process=":hongguo"
+            android:screenOrientation="sensorLandscape" />
+        <activity
+            android:name=".ui.activity.HongguoDuanjuPlayActivity"
+            android:process=":hongguo"
+            android:screenOrientation="sensorLandscape"
+            android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation" />
+        <!-- v2.1.187：短剧历史/收藏页（老洪：红果短剧要有历史和收藏；红果子类挂 :hongguo 进程内闭环） -->
+        <activity
+            android:name=".ui.activity.DuanjuHistoryActivity"
+            android:screenOrientation="sensorLandscape" />
+        <activity
+            android:name=".ui.activity.DuanjuFavoriteActivity"
+            android:screenOrientation="sensorLandscape" />
+        <activity
+            android:name=".ui.activity.HongguoDuanjuHistoryActivity"
+            android:process=":hongguo"
+            android:screenOrientation="sensorLandscape" />
+        <activity
+            android:name=".ui.activity.HongguoDuanjuFavoriteActivity"
+            android:process=":hongguo"
+            android:screenOrientation="sensorLandscape" />
+        <!-- v2.1.188：DLNA 投屏播放页（手机推送直链全屏播；主进程，与 CastServer 同进程） -->
+        <activity
+            android:name=".ui.activity.CastPlayActivity"
+            android:launchMode="singleTask"
+            android:screenOrientation="sensorLandscape"
+            android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation" />
+        <activity
+            android:name=".ui.activity.YspFullscreenActivity"
+            android:screenOrientation="sensorLandscape"
+            android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation" />
+        <!-- v2.1.24：宫格"央视频"电视直播（闪退修复版：系统主题替代去标题+删硬件层强制/EME授权）
+             v2.1.30：主题回滚 Theme.Black.NoTitleBar——v2.1.29 换的 AppTheme.NoActionBar 是
+             透明主题（透明 windowBackground），真机实测"进模块秒退"；v2.1.24 已验证
+             系统黑主题不闪退（当时崩点 requestWindowFeature 已删），暗色传递问题
+             已由 v2.1.29 的 forceDark off 承担 -->
+        <activity
+            android:name=".ui.activity.YangshipinLiveActivity"
+            android:theme="@android:style/Theme.Black.NoTitleBar"
+            android:screenOrientation="sensorLandscape"
+            android:hardwareAccelerated="true"
+            android:exported="false" />
+        <!-- v2.1.43：央视频原生直播（隐藏抓流+MyVideoView，内核无关，电视可用）；
+             主题/横屏与旧 WebView 版同配方（v2.1.30 已验证不闪退） -->
+        <activity
+            android:name=".ui.activity.YspLiveActivity"
+            android:theme="@android:style/Theme.Black.NoTitleBar"
+            android:screenOrientation="sensorLandscape"
+            android:hardwareAccelerated="true"
+            android:exported="false" />
+        <activity
+            android:name=".ui.activity.YspBareTestActivity"
+            android:screenOrientation="sensorLandscape"
+            android:theme="@android:style/Theme.Black.NoTitleBar"
+            android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation" />
+
+        <!-- v2.1.142：学习/传输频道（家长后台推送作业图片 / 推送文件装 APK）。
+             v2.1.147（老洪真机实案）：app 其余页全部 sensorLandscape，此三页漏锁导致电视上转竖屏——补锁。 -->
+        <activity
+            android:name=".study.StudyActivity"
+            android:exported="false"
+            android:screenOrientation="sensorLandscape" />
+        <activity
+            android:name=".study.TransferActivity"
+            android:exported="false"
+            android:screenOrientation="sensorLandscape" />
+        <activity
+            android:name=".study.HomeworkImageViewerActivity"
+            android:exported="false"
+            android:screenOrientation="sensorLandscape" />
+        <!-- v2.1.176：多媒体作业播放页（mp3/视频，学琴歌） -->
+        <activity
+            android:name=".study.HomeworkMediaActivity"
+            android:exported="false"
+            android:screenOrientation="sensorLandscape" />
+        <!-- v2.1.143：全屏锁页（限时管控到点弹出，拦截返回）；v2.1.146 挂 :watch 进程，整机守护可直接拉起 -->
+        <activity
+            android:name=".study.LockActivity"
+            android:exported="false"
+            android:process=":watch"
+            android:screenOrientation="sensorLandscape"
+            android:theme="@android:style/Theme.Black.NoTitleBar"
+            android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation" />
+        <!-- v2.1.148（Phase 3 题库）：电视答题页。挂 :watch 进程与锁页同进程（主进程可能已死也能答），
+             跨进程抑制顶门靠 QuizPrefs 时间戳；锁定页/学习频道可进，答完过关调 TimeKeeper.unlock。 -->
+        <activity
+            android:name=".study.QuizActivity"
+            android:exported="false"
+            android:process=":watch"
+            android:screenOrientation="sensorLandscape"
+            android:theme="@android:style/Theme.Black.NoTitleBar"
+            android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation" />
+
+        <!-- v2.1.146（方案B）：整机守护前台服务（独立进程，主进程退出不影响） -->
+        <service
+            android:name=".study.DeviceWatchService"
+            android:exported="false"
+            android:process=":watch" />
+        <!-- v2.1.173（题了个题 RevivalListener 同款）：通知监听复活通道——系统强停进程后
+             约 0.5s 重新绑定本服务，借绑定时机拉活 DeviceWatchService。授权走 adb：
+             cmd notification allow_listener com.laohong.tv/com.github.tvbox.osc.study.RevivalListener -->
+        <service
+            android:name=".study.RevivalListener"
+            android:exported="true"
+            android:label="非凡TV守护复活"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+        <!-- v2.1.149（Phase 4 语音助手）：前台服务，主进程（页面跳转/音量/悬浮反馈都在主进程）；
+             A 常驻唤醒全时监听，B 按键说话按下才拉起、8 秒会话自停；
+             :watch 无障碍拦语音键后跨进程 startService 拉起本服务。 -->
+        <service
+            android:name=".study.VoiceService"
+            android:exported="false" />
+        <!-- v2.1.146：无障碍前台识别（家长在 系统设置→无障碍 手动开启）。
+             必须与 DeviceWatchService 同跑 :watch 进程：DeviceWatchService 读本类
+             的静态识别结果（isRunning/currentForeground），跨进程静态不共享——
+             挂主进程会导致 :watch 恒读空、一级识别永不生效（模拟器实测验出）。 -->
+        <service
+            android:name=".study.WatchAccessibilityService"
+            android:exported="false"
+            android:process=":watch"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/watch_accessibility" />
+        </service>
+        <!-- v2.1.146：开机自启整机守护 -->
+        <receiver
+            android:name=".study.StudyBootReceiver"
+            android:exported="true"
+            android:process=":watch">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+
+         <service
+            android:name=".server.PlayService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />    
+
+        <receiver android:name=".receiver.SearchReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.content.movie.search.Action" />
+            </intent-filter>
+        </receiver>
+        <receiver android:name=".receiver.DetailReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.content.movie.detail.Action" />
+            </intent-filter>
+        </receiver>
+        <receiver android:name=".receiver.CustomWebReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.content.movie.custom.web.Action" />
+            </intent-filter>
+        </receiver>
+
+        <!-- v2.1.142：传输频道装 APK 结果回调 -->
+        <receiver android:name=".study.StudyInstallReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.laohong.tv.STUDY_INSTALL_RESULT" />
+            </intent-filter>
+        </receiver>
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
+        <meta-data
+            android:name="design_width_in_dp"
+            android:value="1280" />
+        <meta-data
+            android:name="design_height_in_dp"
+            android:value="720" />
+
+        <meta-data
+            android:name="xwalk_enable_download_mode"
+            android:value="enable" />
+        <meta-data
+            android:name="xwalk_verify"
+            android:value="disable" />
+
+        <!-- v2.1.120 halo 移植：TCL 安装校验器放行声明（aerial-tv 同款）。
+             v2.1.150 p32ac 真机实测：带此标签仍被拒（disable install launcher app not
+             signature by tcl）——本机固件上该标签不构成放行条件，或需匹配白名单值；
+             保留以待研究。其它固件忽略此标签，无副作用。 -->
+        <meta-data
+            android:name="com.tcl.app.type"
+            android:value="com.tcl.ui" />
+    </application>
+
+</manifest>

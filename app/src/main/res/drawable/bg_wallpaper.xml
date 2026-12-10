@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 整屏壁纸：天光渐变 + 底部城市水面 + 上下压暗。根布局与主题 windowBackground 都用它。 -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/bg_wallpaper_sky" />
+    <item android:drawable="@drawable/bg_wallpaper_art" android:gravity="bottom" />
+    <item android:drawable="@drawable/bg_scrim_bottom" />
+    <item android:drawable="@drawable/bg_scrim_top" />
+</layer-list>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v2.1.186：焦点描边纯图形（无 selector）——overlay 不持有焦点，selector 恒落
+     默认态（深灰底盖屏，老洪实案"焦点直接看不到了"）。纯描边由 overlay 显隐控制。 -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape>
+            <corners android:radius="4dp" />
+            <solid android:color="#00000000" />
+            <stroke android:width="10dp" android:color="#4DFFC680" />
+        </shape>
+    </item>
+    <item>
+        <shape>
+            <corners android:radius="4dp" />
+            <solid android:color="#26000000" />
+            <stroke android:width="5dp" android:color="#FFFFC680" />
+        </shape>
+    </item>
+</layer-list>

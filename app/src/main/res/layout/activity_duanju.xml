@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/duanju_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#14122B"
+    android:orientation="vertical">
+
+    <!-- 顶部标题栏 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:background="#1D1A3E"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingLeft="24dp"
+        android:paddingRight="24dp">
+
+        <Button
+            android:id="@+id/duanju_back"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:layout_marginRight="12dp"
+            android:background="@drawable/bg_duanju_topbtn"
+            android:focusable="true"
+            android:paddingLeft="18dp"
+            android:paddingRight="18dp"
+            android:text="‹ 返回"
+            android:textColor="@color/duanju_topbtn_text"
+            android:textSize="15sp" />
+
+        <TextView
+            android:id="@+id/duanju_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingLeft="8dp"
+            android:text="短剧"
+            android:textColor="#7CFFB2"
+            android:textSize="26sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1" />
+
+        <!-- v2.1.187：历史/收藏入口（老洪：红果短剧要有历史和收藏） -->
+        <Button
+            android:id="@+id/duanju_history"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:layout_marginRight="12dp"
+            android:background="@drawable/bg_duanju_topbtn"
+            android:focusable="true"
+            android:paddingLeft="18dp"
+            android:paddingRight="18dp"
+            android:text="🕘 历史"
+            android:textColor="@color/duanju_topbtn_text"
+            android:textSize="15sp" />
+
+        <Button
+            android:id="@+id/duanju_fav"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:layout_marginRight="12dp"
+            android:background="@drawable/bg_duanju_topbtn"
+            android:focusable="true"
+            android:paddingLeft="18dp"
+            android:paddingRight="18dp"
+            android:text="⭐ 收藏"
+            android:textColor="@color/duanju_topbtn_text"
+            android:textSize="15sp" />
+
+        <Button
+            android:id="@+id/duanju_shuffle"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:layout_marginRight="12dp"
+            android:background="@drawable/bg_duanju_topbtn"
+            android:focusable="true"
+            android:paddingLeft="18dp"
+            android:paddingRight="18dp"
+            android:text="🎲 刷一刷"
+            android:textColor="@color/duanju_topbtn_text"
+            android:textSize="15sp" />
+
+        <Button
+            android:id="@+id/duanju_search"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:layout_marginRight="12dp"
+            android:background="@drawable/bg_duanju_topbtn"
+            android:focusable="true"
+            android:paddingLeft="18dp"
+            android:paddingRight="18dp"
+            android:text="🔍 搜索"
+            android:textColor="@color/duanju_topbtn_text"
+            android:textSize="15sp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="13 站源聚合 · 原样照抄"
+            android:textColor="#80FFFFFF"
+            android:textSize="14sp" />
+    </LinearLayout>
+
+    <!-- 站源选择行（13 源） -->
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:id="@+id/duanju_source_bar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:paddingLeft="16dp"
+            android:paddingTop="8dp"
+            android:paddingRight="16dp"
+            android:paddingBottom="2dp" />
+    </HorizontalScrollView>
+
+    <!-- 分类Tab -->
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:id="@+id/duanju_tabs"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:paddingLeft="16dp"
+            android:paddingTop="2dp"
+            android:paddingRight="16dp"
+            android:paddingBottom="8dp" />
+    </HorizontalScrollView>
+
+    <!-- 加载提示 -->
+    <TextView
+        android:id="@+id/duanju_loading"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:padding="20dp"
+        android:text="正在初始化短剧核心…"
+        android:textColor="#80FFFFFF"
+        android:textSize="16sp"
+        android:visibility="gone" />
+
+    <!-- 短剧网格 -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/duanju_list"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:padding="8dp" />
+</LinearLayout>

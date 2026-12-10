@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v2.1.126：非凡TV 品牌 logo（徽章图标）——品牌绿圆角方底 + 白色电视造型（屏幕/天线/底座） -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="30dp"
+    android:height="30dp"
+    android:viewportWidth="30"
+    android:viewportHeight="30">
+    <!-- 品牌绿圆角方底（#2EE6A8 与徽章文字同色） -->
+    <path
+        android:fillColor="#2EE6A8"
+        android:pathData="M6,1h18a5,5 0 0 1 5,5v18a5,5 0 0 1 -5,5h-18a5,5 0 0 1 -5,-5v-18a5,5 0 0 1 5,-5z" />
+    <!-- 电视屏幕（白色实心） -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M8,9h14v10h-14z" />
+    <!-- 天线（屏幕顶两角向上外撇） -->
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="1.6"
+        android:strokeLineCap="round"
+        android:pathData="M12,9l-3,-4m9,4l3,-4" />
+    <!-- 底座 -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M11,21h8v1.6h-8z" />
+</vector>

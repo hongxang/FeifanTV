@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v2.1.157：短剧页顶栏按钮（返回/刷一刷/搜索）——原写死 #33FFFFFF 平色背景
+     覆盖了系统按钮的焦点反馈 drawable，焦点落上去零视觉变化（老洪实案：
+     “感觉不到遥控器在变化”）；改 selector：焦点=暖橙实底+描边+黑字，强对比。 -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_focused="true">
+        <shape android:shape="rectangle">
+            <solid android:color="#CCFFC680" />
+            <corners android:radius="6dp" />
+            <stroke android:width="2dp" android:color="#FFFFC680" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#33FFFFFF" />
+            <corners android:radius="6dp" />
+        </shape>
+    </item>
+</selector>

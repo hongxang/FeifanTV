@@ -1,0 +1,4 @@
+#EXTM3U
+# 公开版示例模板：替换为你自己的 IPTV 单播源（格式如下）
+#EXTINF:-1,示例频道
+http://your-iptv-server/example.m3u8

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 顶部压暗：保证状态行白字在亮天空上也能读清 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <gradient
+        android:type="linear"
+        android:angle="270"
+        android:startColor="@color/scrim_top"
+        android:centerColor="#00060A14"
+        android:centerY="0.34"
+        android:endColor="#00060A14" />
+</shape>

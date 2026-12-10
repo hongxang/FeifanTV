@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#14122B"
+    android:orientation="vertical">
+
+    <!-- 顶部标题栏（v2.1.96：屏幕返回键，借官方 3.0） -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:background="#1D1A3E"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingLeft="24dp"
+        android:paddingRight="24dp">
+
+        <Button
+            android:id="@+id/duanju_detail_back"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:background="#33FFFFFF"
+            android:focusable="true"
+            android:paddingLeft="18dp"
+            android:paddingRight="18dp"
+            android:text="‹ 返回"
+            android:textColor="#FFFFFF"
+            android:textSize="15sp" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="短剧 · 详情"
+            android:textColor="#80FFFFFF"
+            android:textSize="14sp" />
+    </LinearLayout>
+
+    <!-- 顶部信息区 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#1D1A3E"
+        android:orientation="horizontal"
+        android:padding="16dp">
+
+        <ImageView
+            android:id="@+id/duanju_detail_cover"
+            android:layout_width="120dp"
+            android:layout_height="160dp"
+            android:background="#2A2650"
+            android:scaleType="centerCrop" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="16dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/duanju_detail_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="加载中…"
+                android:textColor="#FFFFFF"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/duanju_detail_info"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text=""
+                android:textColor="#7CFFB2"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/duanju_detail_desc"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:ellipsize="end"
+                android:maxLines="4"
+                android:text=""
+                android:textColor="#B0FFFFFF"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/duanju_detail_warning"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text=""
+                android:textColor="#FFB36B"
+                android:textSize="12sp"
+                android:visibility="gone" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- 连播/续播 + 收藏（v2.1.187：红果短剧要有收藏；播过则按钮变「续播第N集」） -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginLeft="16dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginRight="16dp"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/duanju_detail_play_all"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_weight="1"
+            android:background="#7CFFB2"
+            android:focusable="true"
+            android:text="▶  从第1集连播（自动下一集）"
+            android:textColor="#14122B"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/duanju_detail_fav"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:layout_marginLeft="10dp"
+            android:background="#33FFFFFF"
+            android:focusable="true"
+            android:paddingLeft="20dp"
+            android:paddingRight="20dp"
+            android:text="☆ 收藏"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp" />
+    </LinearLayout>
+
+    <!-- 集数标题 -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingLeft="16dp"
+        android:paddingTop="12dp"
+        android:paddingBottom="4dp"
+        android:text="选集（点击播放）"
+        android:textColor="#80FFFFFF"
+        android:textSize="14sp" />
+
+    <!-- 加载提示 -->
+    <TextView
+        android:id="@+id/duanju_detail_loading"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:padding="20dp"
+        android:text="正在加载剧集信息…"
+        android:textColor="#80FFFFFF"
+        android:textSize="14sp" />
+
+    <!-- 集数网格（v2.1.115：TvRecyclerView——焦点滚动支持，100+集 DPAD 到底自动滚屏） -->
+    <com.owen.tvrecyclerview.widget.TvRecyclerView
+        android:id="@+id/duanju_detail_grid"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:padding="8dp" />
+</LinearLayout>

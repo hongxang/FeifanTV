@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#000000">
+
+    <com.github.tvbox.osc.player.MyVideoView
+        android:id="@+id/hg_video"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <ProgressBar
+        android:id="@+id/hg_progress"
+        android:layout_width="60dp"
+        android:layout_height="60dp"
+        android:layout_gravity="center"
+        android:visibility="gone" />
+
+    <TextView
+        android:id="@+id/hg_error"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:gravity="center"
+        android:textColor="#FFFFFF"
+        android:textSize="18sp"
+        android:visibility="gone" />
+
+    <!-- 右上角：剧名+集号（3秒自动淡出） -->
+    <TextView
+        android:id="@+id/hg_info"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|right"
+        android:layout_margin="16dp"
+        android:background="#80000000"
+        android:paddingLeft="14dp"
+        android:paddingTop="8dp"
+        android:paddingRight="14dp"
+        android:paddingBottom="8dp"
+        android:textColor="#FF6B81"
+        android:textSize="15sp"
+        android:visibility="gone" />
+
+    <!-- 底部播放进度条 + 控制按钮行（v2.1.98，交互对齐影视播放器） -->
+    <LinearLayout
+        android:id="@+id/hg_bottom_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:orientation="vertical"
+        android:paddingLeft="16dp"
+        android:paddingRight="16dp"
+        android:paddingBottom="10dp"
+        android:background="#00000000">
+
+        <LinearLayout
+            android:id="@+id/hg_btn_row"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="6dp">
+
+            <TextView
+                android:id="@+id/hg_btn_prev"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingLeft="12dp"
+                android:paddingTop="7dp"
+                android:paddingRight="12dp"
+                android:paddingBottom="7dp"
+                android:layout_marginRight="10dp"
+                android:text="‹ 上一集"
+                android:textColor="#FFFFFFFF"
+                android:textSize="14sp"
+                android:background="@drawable/shape_setting_model_focus"
+                android:clickable="true"
+                android:focusable="true" />
+
+            <TextView
+                android:id="@+id/hg_btn_play"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingLeft="12dp"
+                android:paddingTop="7dp"
+                android:paddingRight="12dp"
+                android:paddingBottom="7dp"
+                android:layout_marginRight="10dp"
+                android:text="暂停"
+                android:textColor="#FFFFFFFF"
+                android:textSize="14sp"
+                android:background="@drawable/shape_setting_model_focus"
+                android:clickable="true"
+                android:focusable="true" />
+
+            <TextView
+                android:id="@+id/hg_btn_next"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingLeft="12dp"
+                android:paddingTop="7dp"
+                android:paddingRight="12dp"
+                android:paddingBottom="7dp"
+                android:layout_marginRight="10dp"
+                android:text="下一集 ›"
+                android:textColor="#FFFFFFFF"
+                android:textSize="14sp"
+                android:background="@drawable/shape_setting_model_focus"
+                android:clickable="true"
+                android:focusable="true" />
+
+            <TextView
+                android:id="@+id/hg_btn_eps"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingLeft="12dp"
+                android:paddingTop="7dp"
+                android:paddingRight="12dp"
+                android:paddingBottom="7dp"
+                android:layout_marginRight="10dp"
+                android:text="选集"
+                android:textColor="#FFFFFFFF"
+                android:textSize="14sp"
+                android:background="@drawable/shape_setting_model_focus"
+                android:clickable="true"
+                android:focusable="true" />
+
+            <TextView
+                android:id="@+id/hg_btn_scale"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingLeft="12dp"
+                android:paddingTop="7dp"
+                android:paddingRight="12dp"
+                android:paddingBottom="7dp"
+                android:layout_marginRight="10dp"
+                android:text="比例:默认"
+                android:textColor="#FFFFFFFF"
+                android:textSize="14sp"
+                android:background="@drawable/shape_setting_model_focus"
+                android:clickable="true"
+                android:focusable="true" />
+
+            <!-- v2.1.145：电视不需要全屏按钮，已移除（红果/短剧播放页共用此布局） -->
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:id="@+id/hg_current_time"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="00:00"
+                android:textColor="#B0FFFFFF"
+                android:textSize="11sp" />
+
+            <SeekBar
+                android:id="@+id/hg_seekbar"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginLeft="8dp"
+                android:layout_marginRight="8dp"
+                android:maxHeight="3dp"
+                android:minHeight="3dp"
+                android:progressTint="#FF6B81"
+                android:thumbTint="#FF6B81"
+                android:progressBackgroundTint="#40FFFFFF" />
+
+            <TextView
+                android:id="@+id/hg_total_time"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="00:00"
+                android:textColor="#B0FFFFFF"
+                android:textSize="11sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+</FrameLayout>

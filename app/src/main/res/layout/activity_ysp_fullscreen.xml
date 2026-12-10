@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 央视频全屏套壳：可见 WebView 页面自己播 + 换台黑底遮罩（playing 撤罩） -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/ysp_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#000000">
+
+    <!-- 央视频页面（可见，页面自己播放——隐藏WebView会被页面可见性检测拒绝播放） -->
+    <WebView
+        android:id="@+id/ysp_webview"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- 换台遮罩：黑底 + 频道号 + 频道名（防闪出网页原貌，playing 事件撤罩） -->
+    <FrameLayout
+        android:id="@+id/ysp_mask"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#000000"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/ysp_mask_num"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="1"
+                android:textColor="#FFFFFF"
+                android:textSize="64sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/ysp_mask_name"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:gravity="center"
+                android:text="CCTV-1 综合"
+                android:textColor="#B0FFFFFF"
+                android:textSize="24sp" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <!-- 左下角状态（加载/切台/错误提示，10秒自动淡出） -->
+    <TextView
+        android:id="@+id/ysp_status"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|left"
+        android:layout_marginLeft="20dp"
+        android:layout_marginBottom="36dp"
+        android:background="#60000000"
+        android:paddingLeft="14dp"
+        android:paddingTop="6dp"
+        android:paddingRight="14dp"
+        android:paddingBottom="6dp"
+        android:textColor="#8000E5C7"
+        android:textSize="13sp"
+        android:visibility="gone" />
+
+    <!-- 顶部频道名提示（切台瞬间显示，playing 撤罩时一起隐） -->
+    <TextView
+        android:id="@+id/ysp_info"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|right"
+        android:layout_margin="16dp"
+        android:background="#80000000"
+        android:paddingLeft="16dp"
+        android:paddingTop="8dp"
+        android:paddingRight="16dp"
+        android:paddingBottom="8dp"
+        android:textColor="#00E5C7"
+        android:textSize="18sp"
+        android:visibility="gone" />
+</FrameLayout>

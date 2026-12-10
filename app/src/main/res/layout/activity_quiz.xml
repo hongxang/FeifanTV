@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- v2.1.148（Phase 3 题库）：电视答题页（挂 :watch 进程，锁页/学习频道可进）。
+     三态复用同一布局：出题（题干+选项）/ 反馈（对错+答案+解析+继续）/ 结果（过关庆祝或再战）。 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:background="#101a2b"
+    android:padding="40dp">
+
+    <TextView
+        android:id="@+id/quizProgress"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textSize="18sp"
+        android:textColor="#2ee6a8" />
+
+    <TextView
+        android:id="@+id/quizQuestion"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="26dp"
+        android:gravity="center"
+        android:textSize="34sp"
+        android:textStyle="bold"
+        android:textColor="#F2EFE6" />
+
+    <LinearLayout
+        android:id="@+id/quizOptions"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="34dp"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/quizOpt1"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_margin="8dp"
+                android:minHeight="64dp"
+                android:padding="12dp"
+                android:textSize="22sp"
+                android:textColor="#EAF4FF"
+                android:background="@drawable/shape_focus_mint" />
+
+            <Button
+                android:id="@+id/quizOpt2"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_margin="8dp"
+                android:minHeight="64dp"
+                android:padding="12dp"
+                android:textSize="22sp"
+                android:textColor="#EAF4FF"
+                android:background="@drawable/shape_focus_mint" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/quizOpt3"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_margin="8dp"
+                android:minHeight="64dp"
+                android:padding="12dp"
+                android:textSize="22sp"
+                android:textColor="#EAF4FF"
+                android:background="@drawable/shape_focus_mint" />
+
+            <Button
+                android:id="@+id/quizOpt4"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_margin="8dp"
+                android:minHeight="64dp"
+                android:padding="12dp"
+                android:textSize="22sp"
+                android:textColor="#EAF4FF"
+                android:background="@drawable/shape_focus_mint" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- 答题反馈：对错 + 正确答案 + 解析 + 继续（题了个题同款节奏：孩子自己按继续再走下一题） -->
+    <LinearLayout
+        android:id="@+id/quizPanel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="30dp"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/quizResult"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textSize="24sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/quizTip"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:gravity="center"
+            android:textSize="16sp"
+            android:textColor="#9FB4C8" />
+
+        <Button
+            android:id="@+id/quizContinue"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:minWidth="200dp"
+            android:minHeight="56dp"
+            android:text="继续 ▸"
+            android:textSize="20sp"
+            android:textColor="#0e1a2b"
+            android:background="@drawable/shape_focus_mint" />
+    </LinearLayout>
+
+    <!-- 结果页 -->
+    <LinearLayout
+        android:id="@+id/quizDone"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="30dp"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/quizDoneTxt"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:textSize="30sp"
+            android:textStyle="bold"
+            android:textColor="#F2E14C" />
+
+        <TextView
+            android:id="@+id/quizDoneSub"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:gravity="center"
+            android:textSize="17sp"
+            android:textColor="#C8D6E5" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="26dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/quizRetry"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_margin="10dp"
+                android:minWidth="180dp"
+                android:minHeight="56dp"
+                android:text="再来一组"
+                android:textSize="20sp"
+                android:textColor="#EAF4FF"
+                android:background="@drawable/shape_focus_mint" />
+
+            <Button
+                android:id="@+id/quizExit"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_margin="10dp"
+                android:minWidth="180dp"
+                android:minHeight="56dp"
+                android:text="退出"
+                android:textSize="20sp"
+                android:textColor="#9FB4C8"
+                android:background="@drawable/shape_focus_mint" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>
